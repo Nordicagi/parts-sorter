@@ -1,0 +1,8 @@
+node_modules/
+models/
+# your own photos and results stay on your PC, never on GitHub
+photos-inbox/*
+!photos-inbox/.gitkeep
+sorted/
+.drive-sync-off/
+*.log

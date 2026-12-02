@@ -1,0 +1,37 @@
+/* Name: Arkiv 07 */
+/* Catalogue rows beside a large poster. Change the cutout colour with --cutout-bg. */
+:root[data-design="arkiv-07"] {
+  --bg: #0F2B2A; --card: #14373A; --card-2: #0C2425; --fg: #D9F0DF; --mut: #9CC4B4; --line: #2F6560;
+  --acc: #73D9BB; --acc-soft: #1D4D4A; --on-acc: #08201E; --warn: #F2A66B; --warn-soft: #47301F;
+  --ok: #73D9BB; --ok-soft: #1D4D4A; --on-ok: #08201E; --bad: #FF9A85; --bad-soft: #4C2B28;
+  --shadow: none;
+  --cutout-bg: linear-gradient(135deg, #5BA795, #2C7168);
+  --own-photo: url('/pictures/archive07.jpg');
+}
+:where(:root[data-design="arkiv-07"]) body { font-family: Bahnschrift, 'Segoe UI', sans-serif; }
+:where(:root[data-design="arkiv-07"]) header { border-bottom: 2px solid var(--acc); }
+:where(:root[data-design="arkiv-07"]) .brand h1 { font: 700 27px/1 Bahnschrift, 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+:where(:root[data-design="arkiv-07"]) :is(button, input, select, .tab, .chip, .pill, .stat, .modal, .box-card, .proj-card) { border-radius: 0; }
+:where(:root[data-design="arkiv-07"]) :is(.stat, .pill, .card-meta) { font-family: Consolas, monospace; }
+:where(:root[data-design="arkiv-07"]) .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 0 24px; }
+:where(:root[data-design="arkiv-07"]) .card {
+  flex-direction: row; align-items: stretch; border-radius: 0; border-width: 0 0 1px; background: transparent; padding: 12px 0;
+}
+:where(:root[data-design="arkiv-07"]) .card .thumb-wrap { width: 136px; flex: none; align-self: flex-start; }
+:where(:root[data-design="arkiv-07"]) .card-body { min-width: 0; padding: 4px 0 4px 18px; }
+:where(:root[data-design="arkiv-07"]) .card-title { font-size: 18px; white-space: normal; }
+@media (min-width: 1000px) {
+  :where(:root[data-design="arkiv-07"]) main { max-width: none; margin: 0 clamp(300px, 29vw, 520px) 0 0; padding: 22px 28px 86px; }
+  :where(:root[data-design="arkiv-07"]) body::before {
+    content: ''; position: fixed; inset: 0 0 0 auto; width: clamp(300px, 29vw, 520px); border-left: 2px solid var(--acc);
+    background: #123B38 var(--photo, var(--own-photo)) center bottom / cover;
+  }
+}
+
+/* Narrow windows: there's no room for the poster, so the picture goes across the top */
+@media (max-width: 999.98px) {
+  :where(:root[data-design="arkiv-07"]) main::before {
+    content: ''; display: block; height: clamp(150px, 30vw, 260px); margin-bottom: 18px; border: 2px solid var(--acc);
+    background: #123B38 var(--photo, var(--own-photo)) center 62% / cover;
+  }
+}

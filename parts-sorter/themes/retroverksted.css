@@ -1,0 +1,118 @@
+/* Name: Retroverksted */
+/* A style for the parts app. Looks only: no app logic, and nothing here changes photos or cutouts.
+   - Part 1 gives the app's own colour names new values (light and dark).
+   - Part 2 adds the workshop look. :where() keeps these rules weak on purpose, so the app's own
+     states (active, selected, warning, hidden) still win.
+   New style: copy this file, rename it (small letters, numbers and -), then change the Name above and
+   "retroverksted" everywhere below to the new file name. It then shows up in the Style menu.
+   No fonts are loaded from the internet, so the app still works offline. */
+
+/* ---------- 1. Colours ---------- */
+:root[data-design="retroverksted"] {
+  --bg: #F1E3C0;
+  --card: #FBF3DD;
+  --card-2: #F6EACB;
+  --fg: #14211C;
+  --mut: #55604F;
+  --line: #CDB988;
+  --acc: #A63C18;
+  --acc-soft: #F7DCC4;
+  --on-acc: #FFFFFF;
+  --warn: #8A4B08;
+  --warn-soft: #F8E2B8;
+  --ok: #2B6A3D;
+  --ok-soft: #DDE9C9;
+  --on-ok: #FFFFFF;
+  --bad: #A32020;
+  --bad-soft: #F6D5C8;
+  --shadow: 5px 5px 0 rgba(20, 33, 28, .3);
+
+  --cutout-bg: #DCCB9B;
+
+  /* only used in this file */
+  --rv-ink: #14211C;
+  --rv-edge: #14211C;
+  --rv-grid: #E2D2AA;
+  --rv-plastic: #D8C08C;
+  --rv-screen: #0D2A20;
+  --rv-screen-text: #8CE0A0;
+  --rv-screen-warn: #F08A4B;
+}
+:root[data-design="retroverksted"][data-theme="dark"] {
+  --bg: #17362C;
+  --card: #1D4236;
+  --card-2: #163329;
+  --fg: #F1E3C0;
+  --mut: #BFC3A0;
+  --line: #3C6353;
+  --acc: #F08A4B;
+  --acc-soft: #4A3423;
+  --on-acc: #14211C;
+  --warn: #F2B45C;
+  --warn-soft: #4A3B1E;
+  --ok: #8CE0A0;
+  --ok-soft: #1F5039;
+  --on-ok: #14211C;
+  --bad: #FF9A85;
+  --bad-soft: #542E27;
+  --shadow: 5px 5px 0 #0C1E18;
+  --cutout-bg: #5E8570;
+  --rv-edge: #0C1E18;
+  --rv-grid: #24493C;
+}
+
+/* ---------- 2. Workshop look ---------- */
+:where(:root[data-design="retroverksted"]) body {
+  background-image: linear-gradient(var(--rv-grid) 1px, transparent 1px), linear-gradient(90deg, var(--rv-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Top bar: old computer plastic with warning stripes */
+:where(:root[data-design="retroverksted"]) header {
+  background: var(--rv-plastic);
+  color: var(--rv-ink);
+  border-bottom: 3px solid var(--rv-ink);
+}
+:where(:root[data-design="retroverksted"]) header::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 8px; pointer-events: none;
+  background: repeating-linear-gradient(-55deg, var(--rv-ink) 0 8px, var(--rv-plastic) 8px 18px);
+  border-bottom: 3px solid var(--rv-ink);
+}
+:where(:root[data-design="retroverksted"]) main { padding-top: 28px; }
+:where(:root[data-design="retroverksted"]) .brand h1 {
+  font: 400 25px/1.2 Impact, 'Arial Narrow', sans-serif; letter-spacing: .02em; text-transform: uppercase;
+}
+:where(:root[data-design="retroverksted"]) header :is(button, select) { color: var(--fg); border-color: var(--rv-ink); }
+:where(:root[data-design="retroverksted"]) .tab { color: var(--rv-ink); border: 2px solid var(--rv-ink); border-radius: 4px; }
+
+/* Numbers: green screen */
+:where(:root[data-design="retroverksted"]) .stat {
+  background: var(--rv-screen); color: var(--rv-screen-text); border: 2px solid var(--rv-ink);
+  font-family: Consolas, 'Courier New', monospace;
+}
+:where(:root[data-design="retroverksted"]) .stat b { color: inherit; }
+:where(:root[data-design="retroverksted"]) .stat.warn { background: var(--rv-screen); color: var(--rv-screen-warn); border-color: var(--rv-screen-warn); }
+:where(:root[data-design="retroverksted"]) .stat.warn b { color: inherit; }
+
+/* Cards and windows: ink outline, square corners */
+:where(:root[data-design="retroverksted"]) :is(.card, .box-card, .proj-card, .box-detail-header, .pairs-panel, .modal) {
+  border-width: 2px; border-radius: 4px;
+}
+:where(:root[data-design="retroverksted"]) :is(.card, .box-card, .proj-card, .box-detail-header, .modal) { border-color: var(--rv-edge); }
+:where(:root[data-design="retroverksted"]) .thumb-wrap { border-bottom: 2px solid var(--rv-edge); }
+:where(:root[data-design="retroverksted"]) :is(button, input, select, textarea) { border-radius: 4px; }
+:where(:root[data-design="retroverksted"]) :is(.modal-head h2, .box-head h3, .proj-head h3) {
+  font-family: Impact, 'Arial Narrow', sans-serif; font-weight: 400; letter-spacing: .02em;
+}
+:where(:root[data-design="retroverksted"]) pre.log {
+  background: var(--rv-screen); color: var(--rv-screen-text); border-color: var(--rv-ink);
+}
+
+/* ---------- 3. Picture ---------- */
+/* Shown only when one is chosen in the Picture menu. With "from style", the normal grid is shown. */
+:root[data-design="retroverksted"] { --rv-photo-tint: rgba(241, 227, 192, .5); }
+:root[data-design="retroverksted"][data-theme="dark"] { --rv-photo-tint: rgba(15, 38, 30, .4); }
+:where(:root[data-design="retroverksted"]) body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--rv-photo-tint), var(--rv-photo-tint)), var(--photo) center / cover;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "parts-sorter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Photos of electronics parts in, sorted folders and a local web app out. Free AI model, runs offline on your own PC.",
+  "license": "MIT",
+  "scripts": {
+    "sort": "node parts-sorter/sort.mjs",
+    "app": "node parts-sorter/app.mjs",
+    "get-cutout-model": "node parts-sorter/get-cutout-model.mjs",
+    "test": "node parts-sorter/studio.test.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "heic-convert": "^2.1.0"
+  }
+}

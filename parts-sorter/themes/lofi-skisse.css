@@ -1,0 +1,32 @@
+/* Name: Lofi-skisse */
+/* Picture along the top, paper photo cards on dark green. Change the cutout colour with --cutout-bg. */
+:root[data-design="lofi-skisse"] {
+  --bg: #203D30; --card: #2A4A3A; --card-2: #1B3529; --fg: #F6ECD2; --mut: #C3CEAF; --line: #56755F;
+  --acc: #E9C46F; --acc-soft: #4A4B2B; --on-acc: #25301F; --warn: #F0B66A; --warn-soft: #4C3D22;
+  --ok: #B5D99A; --ok-soft: #3A5C3A; --on-ok: #20351F; --bad: #FFA893; --bad-soft: #5A342A;
+  --shadow: 0 8px 18px rgba(8, 24, 15, .4);
+  --cutout-bg: #A9BC96;
+  --own-photo: url('/pictures/tegnebord.jpg');
+}
+:where(:root[data-design="lofi-skisse"]) body { background: radial-gradient(#31523F 1.5px, #203D30 2px) 0 0 / 26px 26px; }
+:where(:root[data-design="lofi-skisse"]) .brand h1 { font: 700 25px/1.2 'Segoe Print', 'Ink Free', cursive; color: var(--acc); }
+:where(:root[data-design="lofi-skisse"]) main::before {
+  content: ''; display: block; height: clamp(170px, 24vw, 330px); margin: 4px 0 24px; border: 10px solid #F3E7C9; border-radius: 3px;
+  background: var(--photo, var(--own-photo)) center 42% / cover; box-shadow: var(--shadow);
+}
+:where(:root[data-design="lofi-skisse"]) .grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 30px 26px; padding: 6px; }
+/* Paper cards get their own light colours, so all the text on them stays readable */
+:root[data-design="lofi-skisse"] .card {
+  --card: #F3E7C9; --card-2: #E6D9B8; --fg: #26372B; --mut: #56624F; --line: #C9BA92;
+  --acc: #8A3F1D; --acc-soft: #EBCFAE; --on-acc: #FFFFFF; --warn: #7F4708; --warn-soft: #F0D9A8;
+  --ok: #3C6B3C; --ok-soft: #D3DFB4; --on-ok: #FFFFFF; color: var(--fg);
+}
+:where(:root[data-design="lofi-skisse"]) .card { padding: 11px 11px 4px; border: 0; border-radius: 2px; rotate: -1deg; overflow: visible; }
+:where(:root[data-design="lofi-skisse"]) .card:nth-child(3n + 2) { rotate: 1.2deg; }
+:where(:root[data-design="lofi-skisse"]) .card:nth-child(4n + 3) { rotate: .5deg; }
+:where(:root[data-design="lofi-skisse"]) .card::before {
+  content: ''; position: absolute; z-index: 1; left: 50%; top: -10px; width: 78px; height: 24px; translate: -50%; rotate: -2deg;
+  background: rgba(233, 196, 111, .82); pointer-events: none;
+}
+:where(:root[data-design="lofi-skisse"]) .card { position: relative; }
+:where(:root[data-design="lofi-skisse"]) .card-title { font: 700 14px/1.6 'Segoe Print', 'Ink Free', cursive; }

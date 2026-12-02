@@ -1,0 +1,77 @@
+# Categories for the parts sorter.
+# One category per line:   folder-name = description ; another way to describe it ; ...
+# Each description becomes a prompt ("a photo of <description>"). More good descriptions = better guesses.
+# Add, remove or rename lines freely, then run the sorter again with --redo.
+
+# --- Boards / brains ---
+arduino-uno        = an Arduino Uno microcontroller board ; a blue Arduino board with a USB-B port
+arduino-nano-mini  = an Arduino Nano board ; a small Arduino Nano or Pro Mini board with pin headers
+arduino-mega       = an Arduino Mega 2560 board ; a long Arduino Mega board with many pins
+esp32-esp8266      = an ESP32 development board ; an ESP8266 NodeMCU wifi board
+raspberry-pi       = a Raspberry Pi single board computer ; a green Raspberry Pi board
+sensor-shield      = an Arduino shield board that plugs on top of an Arduino ; a sensor shield expansion board
+
+# --- Prototyping basics ---
+breadboard         = a white solderless breadboard ; a breadboard with holes for prototyping
+jumper-wires       = a bundle of colorful jumper wires ; dupont jumper cables
+resistors          = resistors with colored bands ; a strip of resistors
+capacitors         = electrolytic capacitors ; ceramic capacitors
+leds               = small LEDs light emitting diodes ; a bag of colored LEDs
+transistors-ics    = transistors ; integrated circuit chips ; a black IC chip with legs
+diodes             = diodes ; a black diode with a silver stripe
+pin-headers        = pin headers ; male and female header pins
+buttons-switches   = small push buttons ; tactile switches ; slide switches ; toggle switch
+potentiometer      = a potentiometer with a knob ; a rotary potentiometer
+rotary-encoder     = a rotary encoder module with a knob
+pcb-protoboard     = a blank perfboard prototype PCB ; a green prototyping board with holes
+
+# --- Motors / movement ---
+servo-motor        = a small blue SG90 servo motor ; a hobby servo motor with horns
+dc-motor           = a small DC motor ; a yellow gear motor for robot wheels
+stepper-motor      = a stepper motor ; a 28BYJ-48 stepper motor
+motor-driver       = a motor driver module ; an L298N motor driver board with a heatsink ; a ULN2003 driver board
+relay-module       = a relay module ; a blue relay board
+robot-chassis      = a robot car chassis ; robot wheels
+fan                = a small cooling fan
+
+# --- Sensors ---
+ultrasonic-sensor  = an HC-SR04 ultrasonic distance sensor with two round eyes
+pir-motion-sensor  = a PIR motion sensor with a white dome
+ir-receiver-remote = an infrared remote control ; an IR receiver module
+rfid-reader        = an RFID reader module ; an RC522 RFID card scanner with a key tag and white card
+temp-humidity      = a DHT11 temperature and humidity sensor ; a blue temperature sensor module
+light-sensor       = a light sensor module ; a photoresistor LDR
+sound-sensor       = a sound sensor microphone module
+soil-water-sensor  = a soil moisture sensor with two prongs ; a water level sensor
+gas-sensor         = an MQ gas sensor module ; a smoke sensor
+gyro-accelerometer = an MPU6050 accelerometer gyroscope module
+joystick           = a thumb joystick module
+keypad             = a membrane keypad ; a 4x4 matrix keypad
+tilt-vibration     = a tilt sensor ; a vibration sensor module
+camera-module      = a small camera module
+
+# --- Displays / output ---
+lcd-display        = a 16x2 LCD display ; a blue character LCD screen
+oled-display       = a small OLED display ; a tiny OLED screen module
+seven-segment      = a seven segment LED display
+led-matrix         = an 8x8 LED dot matrix module
+buzzer-speaker     = a buzzer ; a small speaker
+rgb-led-strip      = an RGB LED strip ; addressable LED ring
+
+# --- Communication / storage / time ---
+bluetooth-module   = an HC-05 bluetooth module
+wireless-module    = an nRF24L01 radio module ; a 433MHz RF transmitter receiver
+sd-card-module     = a micro SD card module
+rtc-clock-module   = a real time clock module ; a DS3231 RTC module
+
+# --- Power / cables / tools ---
+battery-power      = a battery holder ; a 9V battery ; batteries ; a power supply module
+usb-cables         = a USB cable ; a USB-B cable for Arduino
+solar-panel        = a small solar panel
+screws-hardware    = screws nuts and standoffs ; small hardware
+tools              = a multimeter ; a soldering iron ; pliers and wire cutters
+kit-box            = an electronics kit box ; a plastic storage box with compartments full of components
+manual-paper       = a printed instruction manual ; paper documentation
+
+# --- Catch-all ---
+other              = a random household object ; a person ; a room ; a large industrial machine ; a computer screenshot

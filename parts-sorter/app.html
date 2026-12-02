@@ -1,0 +1,2320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mechatronics Parts, Boxes &amp; Projects</title>
+<style>
+:root {
+  --bg: #f5f5f2;
+  --card: #ffffff;
+  --card-2: #fafaf8;
+  --fg: #181816;
+  --mut: #64645e;
+  --line: #e2e2dc;
+  --acc: #0b7a75;
+  --acc-soft: #e6f4f3;
+  --warn: #b5560b;
+  --warn-soft: #fef2e6;
+  --ok: #1d7a3c;
+  --ok-soft: #e8f6ed;
+  --bad: #c02828;
+  --bad-soft: #fdecec;
+  --shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+[data-theme="dark"] {
+  --bg: #141413;
+  --card: #1e1e1c;
+  --card-2: #252522;
+  --fg: #ecece8;
+  --mut: #9a9a92;
+  --line: #32322d;
+  --acc: #36c2ba;
+  --acc-soft: #173331;
+  --warn: #f0a050;
+  --warn-soft: #362614;
+  --ok: #46c873;
+  --ok-soft: #142f1e;
+  --bad: #f06565;
+  --bad-soft: #361919;
+  --shadow: 0 4px 16px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 7px 12px;
+  transition: border-color .12s, background .12s;
+}
+button:hover { border-color: var(--acc); }
+button.primary { background: var(--acc); color: var(--on-acc, #fff); border-color: var(--acc); font-weight: 600; }
+button.primary:hover { filter: brightness(1.06); }
+button.danger { color: var(--bad); border-color: var(--line); }
+button.danger:hover { border-color: var(--bad); background: var(--bad-soft); }
+button.sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+input, select, textarea {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--acc); outline-offset: -1px; }
+
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 18px;
+}
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+.tabs { display: flex; gap: 6px; }
+.tab {
+  padding: 6px 13px; border-radius: 99px; font-weight: 600; font-size: 13px;
+  background: transparent; border: 1px solid var(--line);
+}
+.tab.active { background: var(--acc); color: var(--on-acc, #fff); border-color: var(--acc); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 4px 10px; font-size: 12px; color: var(--mut);
+}
+.stat b { color: var(--fg); margin-left: 4px; }
+.stat.warn { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.stat.warn b { color: var(--warn); }
+
+main { padding: 16px 18px 86px; max-width: 1440px; margin: 0 auto; }
+
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
+}
+.toolbar input[type="search"] { flex: 1; min-width: 200px; max-width: 340px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  font-size: 12px; padding: 5px 10px; border-radius: 99px;
+  background: var(--card); border: 1px solid var(--line); color: var(--mut);
+}
+.chip.active { background: var(--acc-soft); border-color: var(--acc); color: var(--acc); font-weight: 600; }
+
+.group-heading {
+  font-size: 15px; margin: 22px 0 10px; padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.group-heading:first-child { margin-top: 4px; }
+.group-heading small { color: var(--mut); font-weight: 400; font-size: 12.5px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+  overflow: hidden; box-shadow: var(--shadow); cursor: pointer;
+  display: flex; flex-direction: column;
+  transition: transform .1s, border-color .12s;
+}
+.card:hover { border-color: var(--acc); transform: translateY(-1px); }
+.card.unsure { border-color: var(--warn); }
+.card.selected { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc); }
+.thumb-wrap { position: relative; aspect-ratio: 1; background: var(--card-2); overflow: hidden; }
+.thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-empty {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  color: var(--mut); font-size: 12px; text-align: center; padding: 12px;
+}
+.badge-tl, .badge-tr, .badge-br {
+  position: absolute; font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 99px; backdrop-filter: blur(6px);
+}
+.badge-tl { top: 7px; left: 7px; background: rgba(0,0,0,.68); color: #fff; }
+.badge-tr { top: 7px; right: 7px; background: var(--ok); color: var(--on-ok, #fff); }
+.badge-br { bottom: 7px; right: 7px; background: rgba(0,0,0,.72); color: #fff; }
+
+/* Possible same-part (flipped) review banner */
+.pairs-panel {
+  background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.pairs-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pairs-panel-head h3 { margin: 0; font-size: 14px; color: var(--warn); }
+.pair-row {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;
+}
+.pair-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pair-thumb {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 4px 8px 4px 4px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2);
+}
+.pair-thumb img { width: 58px; height: 58px; border-radius: 6px; object-fit: cover; display: block; }
+.pair-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Multi-photo flipper strip inside Edit modal */
+.photo-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.photo-strip-item {
+  position: relative; border: 2px solid var(--line); border-radius: 8px; overflow: hidden;
+  cursor: pointer; width: 62px; height: 62px; padding: 0; background: var(--card-2);
+}
+.photo-strip-item.active { border-color: var(--acc); }
+.photo-strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.select-box {
+  position: absolute; left: 8px; bottom: 8px;
+  width: 22px; height: 22px; accent-color: var(--acc); cursor: pointer;
+}
+.card-body { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.card-title { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pill {
+  font-size: 11px; padding: 2px 7px; border-radius: 99px; font-weight: 600;
+  background: var(--acc-soft); color: var(--acc);
+}
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.mut { background: var(--card-2); color: var(--mut); border: 1px solid var(--line); font-weight: 500; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.card-meta { font-size: 11.5px; color: var(--mut); }
+
+/* Boxes view */
+.boxes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.box-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; box-shadow: var(--shadow); cursor: pointer;
+  display: flex; flex-direction: column; gap: 9px;
+  transition: transform .1s, border-color .12s;
+}
+.box-card:hover { border-color: var(--acc); transform: translateY(-1px); }
+.box-card.unboxed { border-style: dashed; border-color: var(--warn); }
+.box-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.box-head h3 { margin: 0; font-size: 16px; }
+.box-thumbs { display: flex; gap: 5px; flex-wrap: nowrap; overflow: hidden; }
+.box-thumbs img { width: 46px; height: 46px; border-radius: 7px; object-fit: cover; border: 1px solid var(--line); }
+.box-detail-header {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 16px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+}
+
+/* Projects */
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.proj-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+}
+.proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.proj-head h3 { margin: 0; font-size: 16px; }
+.proj-parts { display: flex; flex-direction: column; gap: 6px; }
+.proj-part-row {
+  display: flex; align-items: center; gap: 8px; padding: 5px 7px;
+  background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px;
+}
+.proj-part-row { cursor: pointer; }
+.proj-part-row:hover, .proj-part-row:focus-visible { border-color: var(--acc); }
+.proj-part-row img { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.proj-part-row .mini-ph {
+  width: 34px; height: 34px; border-radius: 6px; background: var(--line);
+  display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--mut); flex-shrink: 0;
+}
+.proj-part-row .info { flex: 1; min-width: 0; }
+.proj-part-row .info div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Bulk floating bar */
+.bulk-bar {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 40;
+  background: var(--card); border: 2px solid var(--acc); border-radius: 12px;
+  padding: 9px 14px; box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 95vw;
+}
+
+/* Modal */
+.backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  width: 100%; max-width: 860px; max-height: 92vh; overflow: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 13px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--card); z-index: 2;
+}
+.modal-head h2 { margin: 0; font-size: 16px; }
+.modal-body { padding: 16px; }
+.modal-foot {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 12px 16px; border-top: 1px solid var(--line); position: sticky; bottom: 0; background: var(--card);
+}
+
+.edit-split { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 18px; }
+@media (max-width: 720px) { .edit-split { grid-template-columns: 1fr; } }
+.preview-img {
+  width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--card-2);
+  border: 1px solid var(--line); border-radius: 10px; display: block;
+}
+.guesses { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.guess-btn {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  font-size: 12px; padding: 6px 9px; text-align: left;
+}
+.guess-btn.picked { border-color: var(--acc); background: var(--acc-soft); color: var(--acc); font-weight: 600; }
+
+.form-grid { display: flex; flex-direction: column; gap: 11px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; font-weight: 600; color: var(--mut); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qty-row { display: flex; gap: 6px; align-items: center; }
+.qty-row input { width: 74px; text-align: center; }
+.check-list {
+  display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow: auto;
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--card-2);
+}
+.check-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.picker-list {
+  display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow: auto;
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--card-2);
+}
+.picker-item {
+  display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px;
+}
+.picker-item:hover { background: var(--card); }
+.picker-item img { width: 32px; height: 32px; border-radius: 5px; object-fit: cover; }
+
+.tip-banner {
+  background: var(--acc-soft); border: 1px solid var(--acc); border-radius: 10px;
+  padding: 9px 12px; font-size: 12.5px; color: var(--fg); margin-bottom: 14px;
+}
+.empty-state {
+  text-align: center; padding: 48px 16px; color: var(--mut);
+  background: var(--card); border: 1px dashed var(--line); border-radius: 12px;
+}
+.toast {
+  position: fixed; right: 18px; bottom: 18px; z-index: 90;
+  background: var(--fg); color: var(--bg); padding: 10px 14px; border-radius: 10px;
+  font-size: 13px; font-weight: 500; box-shadow: 0 8px 28px rgba(0,0,0,.25);
+  max-width: 380px;
+}
+pre.log {
+  background: var(--card-2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px; font-size: 12px; overflow: auto; max-height: 300px; white-space: pre-wrap;
+}
+.hidden { display: none !important; }
+
+/* Original / Studio switch */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 7px 11px; }
+.seg.sm button { padding: 4px 9px; font-size: 12px; }
+.seg button.active { background: var(--acc); color: var(--on-acc, #fff); font-weight: 600; }
+
+/* Cutout Studio */
+/* Always neutral behind the pictures, in every style, so their colours look right (same values as the normal look) */
+.cs-view, .cs-masks, .cs-compare { --bg: #f5f5f2; --card-2: #fafaf8; --line: #e2e2dc; }
+[data-theme="dark"] :is(.cs-view, .cs-masks, .cs-compare) { --bg: #141413; --card-2: #252522; --line: #32322d; }
+#studio-root { position: fixed; inset: 0; z-index: 70; background: var(--bg); display: flex; flex-direction: column; }
+.cs-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.cs-head h2 { margin: 0; font-size: 15px; }
+.cs-grow { flex: 1; }
+.cs-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+.cs-loading { pointer-events: none; opacity: .55; }
+.cs-view { overflow: auto; background: var(--line); }
+.cs-stage { position: relative; transform-origin: 0 0; touch-action: none; cursor: crosshair; }
+.cs-stage img, .cs-stage canvas, .cs-stage svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.cs-stage canvas { opacity: .5; }
+.cs-side { border-left: 1px solid var(--line); background: var(--card); padding: 12px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.cs-side h3 { margin: 4px 0 0; font-size: 13px; }
+.cs-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cs-row input[type="range"] { flex: 1; min-width: 80px; padding: 0; }
+.cs-row input[type="number"] { width: 76px; }
+.cs-masks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cs-masks button { padding: 3px; font-size: 11px; }
+.cs-masks button.active { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc); }
+.cs-masks img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--card-2); display: block; border-radius: 5px; }
+.cs-result { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; }
+.cs-msg { font-size: 12.5px; color: var(--mut); }
+.cs-msg.bad { color: var(--bad); font-weight: 600; }
+.cs-compare { position: absolute; inset: 0; background: var(--bg); display: flex; flex-direction: column; z-index: 2; }
+.cs-panes { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; padding: 6px; }
+.cs-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.cs-pane b { font-size: 12px; padding: 4px 8px; background: var(--card); }
+.cs-pane div { flex: 1; overflow: auto; }
+.cs-pane img { display: block; max-width: none; }
+@media (max-width: 760px) {
+  .cs-body { grid-template-columns: 1fr; grid-template-rows: 55% 45%; }
+  .cs-side { border-left: 0; border-top: 1px solid var(--line); }
+}
+</style>
+<style>
+/* See-through cutouts (only used with a style). --cutout-bg is the colour behind them; the part itself is never recoloured. */
+img[data-cutout] { background: var(--cutout-bg, #e1e4ea); }
+.thumb-wrap:has(img[data-cutout]) { background: var(--cutout-bg, #e1e4ea); }
+.thumb-wrap img[data-cutout] { background: none; filter: drop-shadow(0 7px 7px rgba(5, 20, 13, .4)); }
+</style>
+<link id="style-css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <h1>Mechatronics Parts</h1>
+      <div class="tabs">
+        <button class="tab active" id="tab-parts" onclick="setTab('parts')">Parts</button>
+        <button class="tab" id="tab-boxes" onclick="setTab('boxes')">Boxes</button>
+        <button class="tab" id="tab-projects" onclick="setTab('projects')">Projects</button>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="seg" title="Studio shows your approved cutouts. All other photos still show the original.">
+        <button id="view-original" onclick="setView('original')">Original</button>
+        <button id="view-studio" onclick="setView('studio')">Studio</button>
+      </div>
+      <button id="btn-sort-inbox" onclick="runSort('inbox')" title="Classify new photos in photos-inbox\">Sort Inbox</button>
+      <button id="btn-sort-gdrive" class="hidden" onclick="runSort('gdrive')" title="Import &amp; classify new photos from your Drive folder (auto-boxes &amp; renames files in Drive)">Import Drive</button>
+      <button id="btn-sync-gdrive" class="hidden" onclick="syncDrive()" title="Mirror box folders and part filenames inside your Drive folder">Sync Drive</button>
+      <button onclick="syncFolders()" title="Update inventory after dragging photos between folders in File Explorer">Sync Folders</button>
+      <button class="primary" id="btn-primary-add" onclick="primaryAdd()">+ Add Part</button>
+      <button onclick="toggleTheme()" title="Switch light / dark theme">Theme</button>
+      <select id="style-select" onchange="setStyle(this.value)" title="Choose a style" aria-label="Style">
+        <option value="">Style: Normal</option>
+      </select>
+      <select id="pic-select" onchange="setPicture(this.value)" title="Background picture from Pictures\Pinterest (for styles that use one)" aria-label="Picture">
+        <option value="">Picture: from style</option>
+      </select>
+    </div>
+  </div>
+  <div class="stats" id="stats-bar"></div>
+</header>
+
+<main>
+  <!-- PARTS VIEW -->
+  <section id="view-parts">
+    <div class="toolbar">
+      <input type="search" id="search-parts" placeholder="Search name, category, box, notes..." oninput="renderParts()">
+      <select id="box-filter" onchange="renderParts()"></select>
+      <select id="cat-filter" onchange="renderParts()"></select>
+      <select id="group-by" onchange="renderParts()" title="How to group parts">
+        <option value="none">Flat grid</option>
+        <option value="box">Group by Box</option>
+        <option value="box-order">Box order (first &rarr; last)</option>
+        <option value="category">Group by Category</option>
+      </select>
+      <button id="btn-select-mode" onclick="toggleSelectMode()">Select</button>
+      <div class="chips" id="part-chips"></div>
+    </div>
+    <div id="pairs-banner"></div>
+    <div id="parts-container"></div>
+  </section>
+
+  <!-- BOXES VIEW -->
+  <section id="view-boxes" class="hidden">
+    <div id="boxes-root"></div>
+  </section>
+
+  <!-- PROJECTS VIEW -->
+  <section id="view-projects" class="hidden">
+    <div class="toolbar">
+      <input type="search" id="search-projects" placeholder="Search projects or linked parts..." oninput="renderProjects()">
+      <div class="chips" id="proj-chips"></div>
+    </div>
+    <div id="projects-grid" class="proj-grid"></div>
+  </section>
+</main>
+
+<div id="bulk-bar" class="bulk-bar hidden"></div>
+<div id="modal-root" class="hidden"></div>
+<div id="studio-root" class="hidden"></div>
+<div id="toast" class="toast hidden"></div>
+<datalist id="repo-projects-list"></datalist>
+
+<script>
+let STATE = null;
+let TAB = 'parts';
+let PART_FILTER = 'all';
+let PROJ_FILTER = 'all';
+let ACTIVE_BOX = null; // null = grid of all boxes, '__unboxed__' = unassigned, or box name string
+let SELECT_MODE = false;
+let SELECTED_IDS = new Set();
+let VISIBLE_PARTS = [];
+let PROJ_NAV_ID = null; // the project whose linked part was opened last
+let CURRENT_EDIT_ID = null;
+let EDIT_PHOTO_IDX = 0;
+let EDIT_VIEW = null; // 'original' or 'studio' for the open photo; null = same as the main switch
+let VIEW = 'original';
+try { if (localStorage.getItem('photoView') === 'studio') VIEW = 'studio'; } catch { /* stay on Original */ }
+
+// Theme
+const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+document.documentElement.dataset.theme = savedTheme;
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+}
+
+// Optional style from parts-sorter/themes/<id>.css, separate from light/dark. '' = Normal (no extra file).
+function applyStyle(id) {
+  const link = document.getElementById('style-css');
+  if (/^[a-z0-9-]+$/.test(id)) {
+    link.href = `/themes/${id}.css`;
+    document.documentElement.dataset.design = id;
+  } else {
+    link.removeAttribute('href');
+    delete document.documentElement.dataset.design;
+  }
+}
+let savedStyle = '';
+try { savedStyle = localStorage.getItem('design') || ''; } catch { /* use Normal */ }
+applyStyle(savedStyle);
+// Style menu: lists the files in parts-sorter/themes/
+function setStyle(id) {
+  applyStyle(id);
+  try { localStorage.setItem('design', id); } catch { /* not saved, still works */ }
+  refreshPhotos();
+}
+async function loadStyles() {
+  const select = document.getElementById('style-select');
+  try {
+    const res = await fetch('/api/themes');
+    if (!res.ok) throw new Error('No style list');
+    for (const s of await res.json()) select.add(new Option(`Style: ${s.name}`, s.id));
+  } catch { /* only Normal can be chosen */ }
+  const current = document.documentElement.dataset.design || '';
+  if ([...select.options].some((o) => o.value === current)) select.value = current;
+  else { applyStyle(''); refreshPhotos(); } // the saved style's file is gone
+}
+// Normal uses the standard cutouts and other styles use the see-through ones, so the photos are drawn again
+function refreshPhotos() {
+  if (!STATE) return;
+  renderAll();
+  renderEditPreview();
+}
+loadStyles();
+
+// Picture menu: the chosen picture (--photo) replaces the style's own picture
+function applyPicture(name) {
+  if (name) document.documentElement.style.setProperty('--photo', `url("/pictures/${encodeURIComponent(name)}")`);
+  else document.documentElement.style.removeProperty('--photo');
+}
+function setPicture(name) {
+  applyPicture(name);
+  try { localStorage.setItem('picture', name); } catch { /* not saved, still works */ }
+}
+async function loadPictures() {
+  const select = document.getElementById('pic-select');
+  let names = [], saved = '';
+  try {
+    const res = await fetch('/api/pictures');
+    if (res.ok) names = await res.json();
+  } catch { /* only the style's own picture */ }
+  for (const n of names) select.add(new Option(`Picture: ${n.replace(/\.[^.]+$/, '')}`, n));
+  try { saved = localStorage.getItem('picture') || ''; } catch { /* none saved */ }
+  if (names.includes(saved)) { select.value = saved; applyPicture(saved); }
+}
+loadPictures();
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+const qAttr = (s) => JSON.stringify(s).replace(/"/g, '&quot;');
+
+function approvedStudioUrl(p) {
+  return p?.studioUrl || (p?.photos || []).find((ph) => ph.studioUrl)?.studioUrl || '';
+}
+// Photo as an <img>. Only approved cutouts have a studioUrl; if one can't be shown, the original is used.
+// Lists use small copies (?w=480) that load when they're on screen. full = true gives the original (part window).
+function photoImg(p, view = VIEW, attrs = '', full = false) {
+  const sUrl = approvedStudioUrl(p);
+  const orig = p.imgUrl && !full ? `${p.imgUrl}?w=480` : p.imgUrl;
+  if (!full) attrs += ' loading="lazy" decoding="async"';
+  if (view !== 'studio' || !sUrl) return `<img ${attrs} src="${esc(orig)}" alt="">`;
+  if (document.documentElement.dataset.design) { // see-through copy -> standard cutout -> original
+    const clear = sUrl.replace('/api/studio/image?', '/api/studio/clear?');
+    return `<img ${attrs} src="${esc(clear)}" data-cutout data-studio="${esc(sUrl)}" data-original="${esc(orig)}" onerror="if('cutout' in this.dataset){delete this.dataset.cutout;this.src=this.dataset.studio}else{this.onerror=null;this.src=this.dataset.original}" alt="">`;
+  }
+  return `<img ${attrs} src="${esc(sUrl)}" data-original="${esc(orig)}" onerror="this.onerror=null;this.src=this.dataset.original" alt="">`;
+}
+function setView(v) {
+  VIEW = v;
+  try { localStorage.setItem('photoView', v); } catch { /* not saved, still works */ }
+  renderAll();
+  renderEditPreview();
+}
+
+async function api(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  return data;
+}
+
+async function loadState() {
+  STATE = await api('GET', '/api/state');
+  renderAll();
+}
+
+function setTab(t) {
+  TAB = t;
+  if (t !== 'parts') { SELECT_MODE = false; SELECTED_IDS.clear(); }
+  document.getElementById('tab-parts').classList.toggle('active', t === 'parts');
+  document.getElementById('tab-boxes').classList.toggle('active', t === 'boxes');
+  document.getElementById('tab-projects').classList.toggle('active', t === 'projects');
+  document.getElementById('view-parts').classList.toggle('hidden', t !== 'parts');
+  document.getElementById('view-boxes').classList.toggle('hidden', t !== 'boxes');
+  document.getElementById('view-projects').classList.toggle('hidden', t !== 'projects');
+  const labels = { parts: '+ Add Part', boxes: '+ New Box', projects: '+ New Project' };
+  document.getElementById('btn-primary-add').textContent = labels[t];
+  renderAll();
+}
+
+function primaryAdd() {
+  if (TAB === 'parts') openAddPartModal();
+  else if (TAB === 'boxes') openBoxModal(null);
+  else openProjectModal(null);
+}
+
+function projectsUsingPart(partId) {
+  return (STATE?.projects || []).filter((p) => (p.parts || []).some((lp) => lp.partId === partId));
+}
+
+function renderAll() {
+  if (!STATE) return;
+  const s = STATE.stats;
+  document.getElementById('tab-parts').textContent = `Parts (${s.totalParts})`;
+  document.getElementById('tab-boxes').textContent = `Boxes (${s.boxCount})`;
+  document.getElementById('tab-projects').textContent = `Projects (${s.projectCount})`;
+
+  document.getElementById('view-original').classList.toggle('active', VIEW === 'original');
+  document.getElementById('view-studio').classList.toggle('active', VIEW === 'studio');
+  document.getElementById('view-studio').textContent = `Studio (${s.studioCount || 0})`;
+
+  document.getElementById('btn-sort-inbox').textContent = `Sort Inbox (${STATE.inboxCount})`;
+  const gdBtn = document.getElementById('btn-sort-gdrive');
+  const gdSyncBtn = document.getElementById('btn-sync-gdrive');
+  gdBtn.classList.toggle('hidden', !STATE.gdriveAvailable);
+  gdSyncBtn.classList.toggle('hidden', !STATE.gdriveAvailable);
+  if (STATE.gdriveAvailable) gdBtn.textContent = `Import Drive (${STATE.gdriveCount})`;
+
+  const checkCount = s.unsureCount + (s.possiblePairsCount || 0);
+  document.getElementById('stats-bar').innerHTML = `
+    <div class="stat">Parts<b>${s.totalParts}</b></div>
+    <div class="stat">Total Qty<b>${s.totalQty}</b></div>
+    <div class="stat">Boxes<b>${s.boxCount}</b></div>
+    <div class="stat ${s.unboxedCount ? 'warn' : ''}">No Box<b>${s.unboxedCount}</b></div>
+    <div class="stat ${checkCount ? 'warn' : ''}">Unsure / Check<b>${checkCount}</b></div>
+    <div class="stat">Verified<b>${s.verifiedCount}/${s.totalParts}</b></div>
+  `;
+
+  // Box filter dropdown
+  const boxSel = document.getElementById('box-filter');
+  const prevBox = boxSel.value;
+  const boxCounts = {};
+  for (const p of STATE.parts) {
+    const k = p.box || '__unboxed__';
+    boxCounts[k] = (boxCounts[k] || 0) + 1;
+  }
+  boxSel.innerHTML =
+    `<option value="">All boxes (${STATE.parts.length})</option>` +
+    `<option value="__unboxed__">No box (${boxCounts['__unboxed__'] || 0})</option>` +
+    STATE.boxes.map((b) => `<option value="${esc(b)}">${esc(b)} (${boxCounts[b] || 0})</option>`).join('');
+  if (prevBox === '__unboxed__' || STATE.boxes.includes(prevBox)) boxSel.value = prevBox;
+
+  // Category dropdown
+  const catSel = document.getElementById('cat-filter');
+  const prevCat = catSel.value;
+  const counts = {};
+  for (const p of STATE.parts) counts[p.category] = (counts[p.category] || 0) + 1;
+  const usedCats = Object.keys(counts).sort((a, b) => (a === '_unsure' ? -1 : b === '_unsure' ? 1 : a.localeCompare(b)));
+  catSel.innerHTML = `<option value="">All categories (${STATE.parts.length})</option>` +
+    usedCats.map((c) => `<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join('');
+  if (usedCats.includes(prevCat)) catSel.value = prevCat;
+
+  document.getElementById('repo-projects-list').innerHTML = STATE.repoProjects.map((f) => `<option value="${esc(f)}">`).join('');
+
+  // Filter chips
+  const pChips = [
+    ['all', 'All Parts'],
+    ['unsure', `Needs check (${checkCount})`],
+    ['unboxed', `No box (${s.unboxedCount})`],
+    ['unverified', 'Unverified'],
+    ['verified', 'Verified'],
+    ['linked', 'In projects'],
+    ...(s.infoCount ? [['info', `Info / Docs (${s.infoCount})`]] : []),
+  ];
+  document.getElementById('part-chips').innerHTML = pChips.map(([k, lbl]) =>
+    `<button class="chip ${PART_FILTER === k ? 'active' : ''}" onclick="PART_FILTER='${k}';renderAll()">${lbl}</button>`
+  ).join('');
+
+  const prChips = [['all', 'All'], ['building', 'In progress'], ['idea', 'Ideas'], ['done', 'Done']];
+  document.getElementById('proj-chips').innerHTML = prChips.map(([k, lbl]) =>
+    `<button class="chip ${PROJ_FILTER === k ? 'active' : ''}" onclick="PROJ_FILTER='${k}';renderAll()">${lbl}</button>`
+  ).join('');
+
+  document.getElementById('btn-select-mode').classList.toggle('primary', SELECT_MODE);
+  document.getElementById('btn-select-mode').textContent = SELECT_MODE ? `Done Selecting (${SELECTED_IDS.size})` : 'Select';
+
+  renderParts();
+  renderBoxes();
+  renderProjects();
+  useProjectParts(); // renderParts() resets the Previous/Next list
+  renderBulkBar();
+}
+
+function toggleSelectMode() {
+  SELECT_MODE = !SELECT_MODE;
+  if (!SELECT_MODE) SELECTED_IDS.clear();
+  renderAll();
+}
+
+function toggleSelectPart(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (SELECTED_IDS.has(id)) SELECTED_IDS.delete(id);
+  else SELECTED_IDS.add(id);
+  renderAll();
+}
+
+function renderCardHtml(p) {
+  const projs = projectsUsingPart(p.id);
+  const title = p.name || p.filename;
+  const top1 = p.top3?.[0];
+  const conf = (!p.manual && top1) ? `AI: ${top1.category} ${Math.round(top1.score * 100)}%` : '';
+  const isSel = SELECTED_IDS.has(p.id);
+  const clickAction = SELECT_MODE ? `toggleSelectPart(${qAttr(p.id)})` : `openEditPart(${qAttr(p.id)})`;
+  const qtyLabel = p.isInfo ? 'INFO' : `&times;${p.qty}${p.multiple ? '+' : ''}`;
+  return `
+    <article class="card ${p.category === '_unsure' ? 'unsure' : ''} ${isSel ? 'selected' : ''}" onclick="${clickAction}">
+      <div class="thumb-wrap">
+        ${p.imgUrl ? photoImg(p) : `<div class="thumb-empty">${p.isManual ? 'No photo<br>(manual entry)' : 'Missing photo'}</div>`}
+        <span class="badge-tl" ${p.isInfo ? 'style="background:var(--acc);color:var(--on-acc,#fff)"' : ''}>${qtyLabel}</span>
+        ${p.verified ? `<span class="badge-tr">&check;</span>` : ''}
+        ${(p.photos?.length || 0) > 1 ? `<span class="badge-br">${p.photos.length} photos</span>` : ''}
+        ${SELECT_MODE ? `<input type="checkbox" class="select-box" ${isSel ? 'checked' : ''} onclick="toggleSelectPart(${qAttr(p.id)}, event)">` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-title" title="${esc(title)}">${esc(title)}</div>
+        <div class="pill-row">
+          <span class="pill ${p.category === '_unsure' ? 'warn' : ''}">${esc(p.isInfo ? 'info / doc' : p.category)}</span>
+          ${p.box ? `<span class="pill mut">Box ${esc(p.box)}${p.boxOrder ? ` &middot; #${p.boxOrder}` : ''}</span>` : `<span class="pill warn">No box</span>`}
+          ${(p.alsoInBoxes?.length) ? `<span class="pill warn" title="Same part also in other box(es)">Also in Box ${esc(p.alsoInBoxes.join(', '))}</span>` : ''}
+        </div>
+        ${conf ? `<div class="card-meta">${esc(conf)}</div>` : ''}
+        ${p.notes ? `<div class="card-meta" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.notes)}</div>` : ''}
+        ${projs.length ? `<div class="pill-row">${projs.map((pr) => `<span class="pill ok">${esc(pr.name)}</span>`).join('')}</div>` : ''}
+      </div>
+    </article>
+  `;
+}
+
+function renderPairsBanner() {
+  const el = document.getElementById('pairs-banner');
+  const pairs = STATE?.possiblePairs || [];
+  if (!pairs.length || (PART_FILTER !== 'all' && PART_FILTER !== 'unsure')) {
+    el.innerHTML = '';
+    return;
+  }
+  const partMap = new Map(STATE.parts.map((p) => [p.id, p]));
+  const rows = pairs.map((pr) => {
+    const a = partMap.get(pr.idA);
+    const b = partMap.get(pr.idB);
+    if (!a || !b) return '';
+    return `
+      <div class="pair-row">
+        <div class="pair-side">
+          <div class="pair-thumb" onclick="openEditPart(${qAttr(a.id)})">
+            <img src="${a.imgUrl}" alt="">
+            <div><b>${esc(a.name || a.filename)}</b><div class="card-meta">${esc(a.filename)} &middot; ${esc(a.category)}</div></div>
+          </div>
+          <span style="font-weight:700;color:var(--warn)">&harr;</span>
+          <div class="pair-thumb" onclick="openEditPart(${qAttr(b.id)})">
+            <img src="${b.imgUrl}" alt="">
+            <div><b>${esc(b.name || b.filename)}</b><div class="card-meta">${esc(b.filename)} &middot; ${esc(b.category)}</div></div>
+          </div>
+          <div class="card-meta">${esc(pr.reason)}</div>
+        </div>
+        <div class="pair-actions">
+          <button class="primary sm" onclick="mergePair(${qAttr(a.id)}, ${qAttr(b.id)})">Yes &mdash; same part (flipped)</button>
+          <button class="sm" onclick="dismissPair(${qAttr(a.id)}, ${qAttr(b.id)})">No &mdash; 2 different parts</button>
+        </div>
+      </div>
+    `;
+  }).filter(Boolean).join('');
+
+  el.innerHTML = rows ? `
+    <div class="pairs-panel">
+      <div class="pairs-panel-head">
+        <h3>Possible same part turned around? (${pairs.length} to check)</h3>
+        <span class="card-meta">Confirm if these are front/back of 1 part or 2 separate parts</span>
+      </div>
+      ${rows}
+    </div>
+  ` : '';
+}
+
+async function mergePair(idA, idB) {
+  try {
+    const res = await api('POST', '/api/parts/merge', { primaryId: idA, mergeIds: [idB] });
+    STATE = res.state;
+    renderAll();
+    toast('Merged into 1 part (both photos kept)!');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function dismissPair(idA, idB) {
+  try {
+    const res = await api('POST', '/api/pairs/dismiss', { idA, idB });
+    STATE = res.state;
+    renderAll();
+    toast('Kept as 2 separate parts');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+function renderParts() {
+  renderPairsBanner();
+  const q = document.getElementById('search-parts').value.trim().toLowerCase();
+  const cat = document.getElementById('cat-filter').value;
+  const box = document.getElementById('box-filter').value;
+  const groupBy = document.getElementById('group-by').value;
+  const pairIds = new Set((STATE.possiblePairs || []).flatMap((pr) => [pr.idA, pr.idB]));
+
+  const list = STATE.parts.filter((p) => {
+    if (VIEW === 'studio' && !approvedStudioUrl(p)) return false;
+    if (PART_FILTER === 'info') { if (!p.isInfo) return false; }
+    else if (p.isInfo && !q && cat !== 'manual-paper') return false;
+    if (cat && p.category !== cat) return false;
+    if (box === '__unboxed__' && p.box) return false;
+    if (box && box !== '__unboxed__' && p.box !== box) return false;
+    if (PART_FILTER === 'unsure' && p.category !== '_unsure' && !pairIds.has(p.id)) return false;
+    if (PART_FILTER === 'unboxed' && p.box) return false;
+    if (PART_FILTER === 'unverified' && p.verified) return false;
+    if (PART_FILTER === 'verified' && !p.verified) return false;
+    if (PART_FILTER === 'linked' && projectsUsingPart(p.id).length === 0) return false;
+    if (q) {
+      const hay = [
+        p.name, p.filename, p.category, p.box, p.notes,
+        ...(p.top3 || []).map((t) => t.category),
+        ...projectsUsingPart(p.id).map((pr) => pr.name),
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const cmpBoxOrder = (a, b) => ((a.boxOrder ?? 999999) - (b.boxOrder ?? 999999)) || (a.name || a.filename).localeCompare(b.name || b.filename);
+  if (groupBy === 'box-order' || (groupBy === 'none' && box && box !== '__unboxed__' && list.some((p) => p.boxOrder != null))) {
+    list.sort((a, b) => {
+      const ba = a.box || 'zzz', bb = b.box || 'zzz';
+      return ba.localeCompare(bb, undefined, { numeric: true }) || cmpBoxOrder(a, b);
+    });
+  }
+  VISIBLE_PARTS = list;
+
+  const container = document.getElementById('parts-container');
+  if (!list.length) {
+    container.innerHTML = VIEW === 'studio'
+      ? `<div class="empty-state">No finished Studio cutouts match this filter yet.<br><br><button class="primary" onclick="setView('original')">Switch to Original</button></div>`
+      : `<div class="empty-state">No parts match this filter.<br><br><button class="primary" onclick="openAddPartModal()">+ Add Part</button></div>`;
+    return;
+  }
+
+  if (groupBy === 'none' || (groupBy === 'box-order' && box && box !== '__unboxed__')) {
+    container.innerHTML = `<div class="grid">${list.map(renderCardHtml).join('')}</div>`;
+    return;
+  }
+
+  const groups = new Map();
+  for (const p of list) {
+    const key = (groupBy === 'box' || groupBy === 'box-order') ? (p.box || 'Unassigned (No Box)') : p.category;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  const keys = Array.from(groups.keys()).sort((a, b) => {
+    if (a.startsWith('Unassigned') || a === '_unsure') return -1;
+    if (b.startsWith('Unassigned') || b === '_unsure') return 1;
+    return a.localeCompare(b, undefined, { numeric: true });
+  });
+
+  container.innerHTML = keys.map((k) => {
+    const items = groups.get(k);
+    if ((groupBy === 'box' || groupBy === 'box-order') && items.some((p) => p.boxOrder != null)) items.sort(cmpBoxOrder);
+    const totalQ = items.reduce((s, x) => s + (x.qty || 0), 0);
+    return `
+      <div class="group-heading">
+        <span>${(groupBy === 'box' || groupBy === 'box-order') && !k.startsWith('Unassigned') ? `Box ${esc(k)}` : esc(k)}</span>
+        <small>${items.length} item(s) &middot; qty ${totalQ}</small>
+      </div>
+      <div class="grid">${items.map(renderCardHtml).join('')}</div>
+    `;
+  }).join('');
+}
+
+function renderBulkBar() {
+  const bar = document.getElementById('bulk-bar');
+  if (!SELECT_MODE || SELECTED_IDS.size === 0) {
+    bar.classList.add('hidden');
+    return;
+  }
+  bar.classList.remove('hidden');
+  const boxOpts = `<option value="__keep__">Assign Box...</option><option value="">(Clear box)</option>` +
+    STATE.boxes.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+  const catOpts = `<option value="">Move Category...</option>` +
+    STATE.categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const selectedPhotoIds = Array.from(SELECTED_IDS).filter((id) => {
+    const pt = STATE.parts.find((x) => x.id === id);
+    return pt && !pt.isManual;
+  });
+  bar.innerHTML = `
+    <b>${SELECTED_IDS.size} selected</b>
+    <button class="sm" onclick="selectAllVisible()">All (${VISIBLE_PARTS.length})</button>
+    <select id="bulk-box">${boxOpts}</select>
+    <input id="bulk-box-new" placeholder="or new box..." style="width:125px;padding:4px 8px">
+    <select id="bulk-cat">${catOpts}</select>
+    <button class="primary sm" onclick="applyBulk()">Apply</button>
+    <button class="sm" onclick="applyBulkVerify()">Mark Verified</button>
+    ${selectedPhotoIds.length >= 2 ? `<button class="sm" onclick="mergeSelectedParts()" title="Combine selected photos into 1 physical part (e.g. front &amp; back)">Merge as 1 Part (${selectedPhotoIds.length})</button>` : ''}
+    <button class="sm" onclick="SELECTED_IDS.clear();renderAll()">Clear</button>
+  `;
+}
+
+async function mergeSelectedParts() {
+  const ids = Array.from(SELECTED_IDS).filter((id) => {
+    const pt = STATE.parts.find((x) => x.id === id);
+    return pt && !pt.isManual;
+  });
+  if (ids.length < 2) return;
+  try {
+    const res = await api('POST', '/api/parts/merge', { primaryId: ids[0], mergeIds: ids.slice(1) });
+    STATE = res.state;
+    SELECTED_IDS.clear();
+    SELECT_MODE = false;
+    renderAll();
+    toast(`Merged ${ids.length} photos into 1 part!`);
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+function selectAllVisible() {
+  for (const p of VISIBLE_PARTS) SELECTED_IDS.add(p.id);
+  renderAll();
+}
+
+async function applyBulk() {
+  const boxSel = document.getElementById('bulk-box').value;
+  const boxNew = document.getElementById('bulk-box-new').value.trim();
+  const catSel = document.getElementById('bulk-cat').value;
+  const payload = { ids: Array.from(SELECTED_IDS) };
+  if (boxNew) payload.box = boxNew;
+  else if (boxSel !== '__keep__') payload.box = boxSel;
+  if (catSel) payload.category = catSel;
+  if (payload.box === undefined && !payload.category) {
+    toast('Pick a box or category first');
+    return;
+  }
+  try {
+    const res = await api('POST', '/api/parts/bulk', payload);
+    STATE = res.state;
+    SELECTED_IDS.clear();
+    SELECT_MODE = false;
+    renderAll();
+    toast(`Updated ${res.updated} part(s)!`);
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function applyBulkVerify() {
+  try {
+    const res = await api('POST', '/api/parts/bulk', { ids: Array.from(SELECTED_IDS), verified: true });
+    STATE = res.state;
+    SELECTED_IDS.clear();
+    SELECT_MODE = false;
+    renderAll();
+    toast(`Marked ${res.updated} part(s) verified!`);
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+// ---------- BOXES VIEW ----------
+let BOX_DETAIL_SORT = 'auto';
+function renderBoxes() {
+  const root = document.getElementById('boxes-root');
+  if (!STATE) return;
+
+  // Detail view for one box (Box -> Box order or Category -> Parts)
+  if (ACTIVE_BOX !== null) {
+    const isUnboxed = ACTIVE_BOX === '__unboxed__';
+    const boxObj = isUnboxed ? null : STATE.boxesList.find((b) => b.name === ACTIVE_BOX);
+    const boxParts = STATE.parts.filter((p) => {
+      if (VIEW === 'studio' && !approvedStudioUrl(p)) return false;
+      return isUnboxed ? !p.box : p.box === ACTIVE_BOX;
+    });
+    const hasOrder = boxParts.some((p) => p.boxOrder != null);
+    const useOrder = hasOrder && BOX_DETAIL_SORT !== 'category';
+    if (useOrder) {
+      boxParts.sort((a, b) => ((a.boxOrder ?? 999999) - (b.boxOrder ?? 999999)) || (a.name || a.filename).localeCompare(b.name || b.filename));
+    }
+    VISIBLE_PARTS = boxParts;
+
+    const byCat = new Map();
+    for (const p of boxParts) {
+      if (!byCat.has(p.category)) byCat.set(p.category, []);
+      byCat.get(p.category).push(p);
+    }
+    const cats = Array.from(byCat.keys()).sort((a, b) => (a === '_unsure' ? -1 : b === '_unsure' ? 1 : a.localeCompare(b)));
+
+    const sectionsHtml = !boxParts.length
+      ? `<div class="empty-state">This box is empty.<br><br><button class="primary" onclick="openAssignToBoxModal(${qAttr(ACTIVE_BOX)})">+ Put Parts in This Box</button></div>`
+      : useOrder
+        ? `<div class="group-heading"><span>Box order (first &rarr; last)</span><small>${boxParts.length} item(s) &middot; qty ${boxParts.reduce((s, x) => s + (x.qty || 0), 0)}</small></div><div class="grid">${boxParts.map(renderCardHtml).join('')}</div>`
+        : cats.map((cat) => {
+          const items = byCat.get(cat);
+          const qty = items.reduce((s, x) => s + (x.qty || 0), 0);
+          return `
+            <div class="group-heading">
+              <span>Folder: ${esc(cat)}</span>
+              <small>${items.length} item(s) &middot; qty ${qty}</small>
+            </div>
+            <div class="grid">${items.map(renderCardHtml).join('')}</div>
+          `;
+        }).join('');
+
+    root.innerHTML = `
+      <div class="box-detail-header">
+        <div>
+          <button class="sm" onclick="ACTIVE_BOX=null;renderBoxes()" style="margin-bottom:6px">&larr; All Boxes</button>
+          <h2 style="margin:0;font-size:19px">${isUnboxed ? 'Unassigned (No Box Yet)' : `Box ${esc(ACTIVE_BOX)}`}</h2>
+          <div class="card-meta" style="margin-top:3px">
+            ${boxObj?.location ? `Location: <b>${esc(boxObj.location)}</b> &middot; ` : ''}
+            ${boxParts.length} part(s) across ${cats.length} folder(s)
+            ${boxObj?.notes ? ` &middot; ${esc(boxObj.notes)}` : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          ${hasOrder ? `<div class="seg sm"><button class="${useOrder ? 'active' : ''}" onclick="BOX_DETAIL_SORT='order';renderBoxes()">Box order (1&rarr;${boxParts.length})</button><button class="${!useOrder ? 'active' : ''}" onclick="BOX_DETAIL_SORT='category';renderBoxes()">By category</button></div>` : ''}
+          ${!isUnboxed ? `<button class="primary sm" onclick="openAssignToBoxModal(${qAttr(ACTIVE_BOX)})">+ Put Parts in Box</button>` : ''}
+          ${boxObj ? `<button class="sm" onclick="openBoxModal(${qAttr(boxObj.id)}, ${qAttr(boxObj.name)})">Edit Box</button>` : ''}
+          ${boxObj ? `<button class="sm danger" onclick="deleteBox(${qAttr(boxObj.id)}, ${qAttr(boxObj.name)})">Delete Box</button>` : ''}
+        </div>
+      </div>
+      ${sectionsHtml}
+    `;
+    return;
+  }
+
+  // Overview grid of all physical boxes
+  const unboxed = STATE.parts.filter((p) => !p.box);
+  const cards = [];
+
+  if (unboxed.length) {
+    const thumbs = unboxed.filter((p) => VIEW === 'studio' ? approvedStudioUrl(p) : p.imgUrl).slice(0, 5);
+    cards.push(`
+      <article class="box-card unboxed" onclick="ACTIVE_BOX='__unboxed__';renderBoxes()">
+        <div class="box-head">
+          <div>
+            <h3>Unassigned (No Box)</h3>
+            <div class="card-meta">Parts waiting to be put into a physical box</div>
+          </div>
+          <span class="pill warn">${unboxed.length} part(s)</span>
+        </div>
+        ${thumbs.length ? `<div class="box-thumbs">${thumbs.map((p) => photoImg(p)).join('')}</div>` : ''}
+      </article>
+    `);
+  }
+
+  for (const b of STATE.boxesList) {
+    const items = STATE.parts.filter((p) => p.box === b.name);
+    const qty = items.reduce((s, x) => s + (x.qty || 0), 0);
+    const cats = Array.from(new Set(items.map((p) => p.category))).sort();
+    const thumbs = items.filter((p) => VIEW === 'studio' ? approvedStudioUrl(p) : p.imgUrl).slice(0, 5);
+    cards.push(`
+      <article class="box-card" onclick="ACTIVE_BOX=${qAttr(b.name)};renderBoxes()">
+        <div class="box-head">
+          <div>
+            <h3>${esc(b.name)}</h3>
+            ${b.location ? `<div class="card-meta">${esc(b.location)}</div>` : ''}
+          </div>
+          <div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+            <button class="sm" onclick="openBoxModal(${qAttr(b.id)}, ${qAttr(b.name)})">Edit</button>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">${items.length} part(s)</span>
+          <span class="pill mut">qty ${qty}</span>
+          <span class="pill mut">${cats.length} folder(s)</span>
+        </div>
+        ${b.notes ? `<div class="card-meta">${esc(b.notes)}</div>` : ''}
+        ${thumbs.length ? `<div class="box-thumbs">${thumbs.map((p) => photoImg(p)).join('')}</div>` : ''}
+        ${cats.length ? `<div class="pill-row">${cats.slice(0, 5).map((c) => `<span class="pill mut">${esc(c)}</span>`).join('')}${cats.length > 5 ? `<span class="pill mut">+${cats.length - 5}</span>` : ''}</div>` : '<div class="card-meta">Empty — click to put parts inside</div>'}
+      </article>
+    `);
+  }
+
+  root.innerHTML = `
+    <div class="tip-banner">
+      <b>Tip for fast sorting by box:</b> Name your physical boxes here, or create subfolders in Google Drive like
+      <code>&lt;your Drive folder&gt;\\Box 1 - Sensors\\</code> and click <b>Import Drive</b> — every photo in that subfolder is automatically placed into that Box!
+    </div>
+    <div class="boxes-grid">
+      ${cards.join('') || `<div class="empty-state" style="grid-column:1/-1">No boxes yet. Create your physical boxes (e.g. "Box 1 - Arduino Kit", "Box 2 - Sensors").<br><br><button class="primary" onclick="openBoxModal(null)">+ New Box</button></div>`}
+    </div>
+  `;
+}
+
+function openBoxModal(boxId, fallbackName) {
+  const b = boxId ? STATE.boxesList.find((x) => x.id === boxId || x.name === fallbackName) : null;
+  showModal(`
+    <div class="modal-head"><h2>${b ? 'Edit Box' : 'New Physical Box'}</h2><button class="sm" onclick="closeModal()">Close</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>Box name *</label><input id="b-name" value="${esc(b?.name || '')}" placeholder="e.g. Box 1 - Starter Kit, Drawer A - Sensors"></div>
+        <div class="field"><label>Physical location (optional)</label><input id="b-loc" value="${esc(b?.location || '')}" placeholder="e.g. Desk shelf, Closet top bin"></div>
+        <div class="field"><label>Notes (optional)</label><textarea id="b-notes" rows="2" placeholder="Clear organizer with 12 compartments...">${esc(b?.notes || '')}</textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span></span>
+      <button class="primary" onclick="saveBox(${b ? qAttr(b.id) : 'null'}, ${b ? qAttr(b.name) : 'null'})">${b ? 'Save Box' : 'Create Box'}</button>
+    </div>
+  `);
+  setTimeout(() => document.getElementById('b-name')?.focus(), 20);
+}
+
+async function saveBox(boxId, oldName) {
+  const name = document.getElementById('b-name').value.trim();
+  const location = document.getElementById('b-loc').value.trim();
+  const notes = document.getElementById('b-notes').value.trim();
+  try {
+    const res = boxId
+      ? await api('PATCH', '/api/boxes', { id: boxId, oldName, name, location, notes })
+      : await api('POST', '/api/boxes', { name, location, notes });
+    STATE = res.state;
+    if (ACTIVE_BOX === oldName) ACTIVE_BOX = name;
+    renderAll();
+    closeModal();
+    toast(boxId ? 'Box updated!' : 'Box created!');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function deleteBox(boxId, boxName) {
+  if (!confirm(`Delete box "${boxName}"? (Parts inside will stay in inventory as "No box".)`)) return;
+  try {
+    const res = await api('DELETE', '/api/boxes', { id: boxId, name: boxName });
+    STATE = res.state;
+    ACTIVE_BOX = null;
+    renderAll();
+    toast('Box deleted');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+function openAssignToBoxModal(boxName) {
+  const rows = STATE.parts.map((p) => {
+    const inThis = p.box === boxName;
+    const label = `${p.name || p.filename} ${p.category} ${p.box}`;
+    return `
+      <label class="picker-item" data-search="${esc(label.toLowerCase())}">
+        <input type="checkbox" class="ab-cb" value="${esc(p.id)}" ${inThis ? 'checked' : ''}>
+        ${p.imgUrl ? photoImg(p) : `<div style="width:32px;height:32px;background:var(--line);border-radius:5px"></div>`}
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name || p.filename)}</div>
+          <div style="font-size:11px;color:var(--mut)">${esc(p.category)}${p.box && !inThis ? ' &middot; currently in ' + esc(p.box) : ''}</div>
+        </div>
+      </label>
+    `;
+  }).join('');
+
+  showModal(`
+    <div class="modal-head"><h2>Put Parts in "${esc(boxName)}"</h2><button class="sm" onclick="closeModal()">Close</button></div>
+    <div class="modal-body">
+      <input placeholder="Filter parts..." oninput="filterPicker(this.value)" style="width:100%;margin-bottom:8px">
+      <div class="picker-list" style="max-height:360px">${rows}</div>
+    </div>
+    <div class="modal-foot">
+      <span class="card-meta">Checked parts will be assigned to ${esc(boxName)}</span>
+      <button class="primary" onclick="submitAssignToBox(${qAttr(boxName)})">Save Box Contents</button>
+    </div>
+  `);
+}
+
+async function submitAssignToBox(boxName) {
+  const checked = new Set([...document.querySelectorAll('.ab-cb:checked')].map((el) => el.value));
+  const toAdd = [...checked].filter((id) => STATE.parts.find((p) => p.id === id)?.box !== boxName);
+  const toRemove = STATE.parts.filter((p) => p.box === boxName && !checked.has(p.id)).map((p) => p.id);
+  try {
+    let res = null;
+    if (toAdd.length) res = await api('POST', '/api/parts/bulk', { ids: toAdd, box: boxName });
+    if (toRemove.length) res = await api('POST', '/api/parts/bulk', { ids: toRemove, box: '' });
+    if (res) STATE = res.state;
+    renderAll();
+    closeModal();
+    toast(`Updated "${boxName}" (${toAdd.length} added, ${toRemove.length} removed)`);
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+// ---------- PROJECTS VIEW ----------
+function renderProjects() {
+  const q = document.getElementById('search-projects').value.trim().toLowerCase();
+  const partMap = new Map(STATE.parts.map((p) => [p.id, p]));
+  const statusOrder = { building: 0, idea: 1, done: 2 };
+  const statusLabel = { idea: 'Idea', building: 'In Progress', done: 'Done' };
+
+  const list = [...STATE.projects]
+    .filter((pr) => {
+      if (PROJ_FILTER !== 'all' && pr.status !== PROJ_FILTER) return false;
+      if (q) {
+        const partNames = (pr.parts || []).map((lp) => {
+          const pt = partMap.get(lp.partId);
+          return pt ? `${pt.name} ${pt.category} ${pt.filename} ${pt.box}` : '';
+        }).join(' ');
+        const hay = `${pr.name} ${pr.notes} ${pr.folder} ${(pr.missingParts || []).join(' ')} ${partNames}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9) || a.name.localeCompare(b.name));
+
+  const grid = document.getElementById('projects-grid');
+  if (!list.length) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        No projects yet. Create one to link your parts (e.g. Start/Stop Motor, Sorting Conveyor, 4-DOF Arm).<br><br>
+        <button class="primary" onclick="openProjectModal(null)">+ New Project</button>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map((pr) => {
+    const statusClass = pr.status === 'done' ? 'ok' : pr.status === 'building' ? '' : 'mut';
+    const linkedHtml = (pr.parts || []).map((lp) => {
+      const pt = partMap.get(lp.partId);
+      if (!pt) return '';
+      const enough = pt.qty >= (lp.needed || 1);
+      return `
+        <div class="proj-part-row" role="button" tabindex="0" title="Open part"
+          onclick="openProjectPart(${qAttr(pr.id)}, ${qAttr(pt.id)})"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+          ${pt.imgUrl ? photoImg(pt) : `<div class="mini-ph">part</div>`}
+          <div class="info">
+            <div><b>${esc(pt.name || pt.filename)}</b></div>
+            <div style="color:var(--mut)">${esc(pt.category)}${pt.box ? ' &middot; Box: ' + esc(pt.box) : ''}</div>
+          </div>
+          <span class="pill ${enough ? 'ok' : 'bad'}">need ${lp.needed} / have ${pt.qty}</span>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <article class="proj-card">
+        <div class="proj-head">
+          <div>
+            <h3>${esc(pr.name)}</h3>
+            <div class="pill-row" style="margin-top:5px">
+              <span class="pill ${statusClass}">${statusLabel[pr.status] || pr.status}</span>
+              ${pr.folder ? `<span class="pill mut">${esc(pr.folder)}</span>` : ''}
+            </div>
+          </div>
+          <div style="display:flex;gap:5px">
+            <button class="sm" onclick="openProjectModal(${qAttr(pr.id)})">Edit</button>
+            <button class="sm danger" onclick="deleteProject(${qAttr(pr.id)})">Delete</button>
+          </div>
+        </div>
+        ${pr.notes ? `<div style="color:var(--mut);font-size:13px">${esc(pr.notes)}</div>` : ''}
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--mut);margin-bottom:5px">Linked parts (${(pr.parts || []).length})</div>
+          <div class="proj-parts">${linkedHtml || '<div style="font-size:12px;color:var(--mut)">None linked yet — click Edit to pick parts.</div>'}</div>
+        </div>
+        ${(pr.missingParts || []).length ? `
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--warn);margin-bottom:5px">Still needed / missing</div>
+            <div class="pill-row">${pr.missingParts.map((m) => `<span class="pill warn">${esc(m)}</span>`).join('')}</div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }).join('');
+}
+
+// Opens a linked part in the normal part window. Previous/Next stay within this project's parts.
+function openProjectPart(projId, partId) {
+  PROJ_NAV_ID = projId;
+  useProjectParts();
+  openEditPart(partId);
+}
+function useProjectParts() {
+  const pr = TAB === 'projects' && STATE.projects.find((x) => x.id === PROJ_NAV_ID);
+  if (!pr) return;
+  VISIBLE_PARTS = (pr.parts || []).map((lp) => STATE.parts.find((p) => p.id === lp.partId)).filter(Boolean);
+}
+
+// ---------- Modals ----------
+function showModal(html) {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `<div class="backdrop" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`;
+  root.classList.remove('hidden');
+}
+function closeModal() {
+  CURRENT_EDIT_ID = null;
+  const root = document.getElementById('modal-root');
+  root.classList.add('hidden');
+  root.innerHTML = '';
+}
+
+function openEditPart(id, activePhotoIdx = 0) {
+  const p = STATE.parts.find((x) => x.id === id);
+  if (!p) return;
+  CURRENT_EDIT_ID = id;
+  const idx = VISIBLE_PARTS.findIndex((x) => x.id === id);
+  const linkedIds = new Set(projectsUsingPart(id).map((pr) => pr.id));
+  const photos = p.photos?.length ? p.photos : (p.imgUrl ? [{ id: p.id, imgUrl: p.imgUrl, filename: p.filename, isPrimary: true }] : []);
+  const phIdx = Math.min(Math.max(0, activePhotoIdx), Math.max(0, photos.length - 1));
+  const curPh = photos[phIdx];
+  EDIT_PHOTO_IDX = phIdx;
+  EDIT_VIEW = null;
+
+  const catOptions = STATE.categories.map((c) =>
+    `<option value="${esc(c)}" ${c === p.category ? 'selected' : ''}>${esc(c)}</option>`
+  ).join('');
+  const boxOptions = `<option value="">(No box)</option>` + STATE.boxes.map((b) =>
+    `<option value="${esc(b)}" ${b === p.box ? 'selected' : ''}>${esc(b)}</option>`
+  ).join('');
+
+  const guessButtons = (p.top3 || []).map((g, i) => `
+    <button type="button" class="guess-btn ${g.category === p.category ? 'picked' : ''}" onclick="pickCategory(${qAttr(g.category)})">
+      <span>#${i + 1} ${esc(g.category)}</span>
+      <b>${Math.round(g.score * 100)}%</b>
+    </button>
+  `).join('');
+
+  const projChecks = STATE.projects.length
+    ? STATE.projects.map((pr) => `
+      <label class="check-item">
+        <input type="checkbox" class="part-proj-cb" value="${esc(pr.id)}" ${linkedIds.has(pr.id) ? 'checked' : ''}>
+        <span>${esc(pr.name)}</span>
+      </label>
+    `).join('')
+    : `<div style="font-size:12px;color:var(--mut)">No projects yet. Create one in the Projects tab.</div>`;
+
+  showModal(`
+    <div class="modal-head">
+      <h2>Edit Part ${idx >= 0 ? `(${idx + 1}/${VISIBLE_PARTS.length})` : ''} &middot; ${esc(p.name || p.filename)}</h2>
+      <button class="sm" onclick="closeModal()">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="edit-split">
+        <div>
+          <div id="edit-preview"></div>
+          <div id="edit-photo-strip"></div>
+          ${guessButtons ? `<div class="guesses"><div style="font-size:12px;color:var(--mut);font-weight:600">AI top guesses (click to pick):</div>${guessButtons}</div>` : ''}
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Physical Box</label>
+            <div style="display:flex;gap:6px">
+              <select id="f-box" style="flex:1">${boxOptions}</select>
+              <input id="f-box-new" placeholder="or new box..." style="width:140px">
+            </div>
+          </div>
+          <div class="field">
+            <label>Category / Folder (moves photo into sorted/&lt;category&gt;/)</label>
+            <div style="display:flex;gap:6px">
+              <select id="f-cat" style="flex:1">${catOptions}</select>
+              <input id="f-cat-new" placeholder="or new folder..." style="width:140px">
+            </div>
+          </div>
+          <div class="field">
+            <label>Part name / model (e.g. HC-SR04, ULN2003, Arduino Uno)</label>
+            <input id="f-name" value="${esc(p.name)}" placeholder="${esc(p.category)}">
+          </div>
+          <div class="field">
+            <label>Quantity</label>
+            <div class="qty-row">
+              <button type="button" onclick="stepQty(-1)">&minus;</button>
+              <input id="f-qty" type="number" min="0" value="${p.qty}">
+              <button type="button" onclick="stepQty(1)">+</button>
+              <label class="check-item" style="margin-left:8px;font-size:12px">
+                <input type="checkbox" id="f-multiple" ${p.multiple ? 'checked' : ''}>
+                <span>Multiple / uncounted (shows &times;${p.qty}+)</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Notes (pinout, voltage, where salvaged from...)</label>
+            <textarea id="f-notes" rows="2">${esc(p.notes)}</textarea>
+          </div>
+          <div class="field">
+            <label>Linked Projects</label>
+            <div class="check-list">${projChecks}</div>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:2px">
+            <label class="check-item">
+              <input type="checkbox" id="f-verified" ${p.verified ? 'checked' : ''}>
+              <b>Verified (looks right)</b>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="f-info" ${p.isInfo ? 'checked' : ''}>
+              <span>Info / Schematic (not a physical part)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div style="display:flex;gap:6px">
+        <button onclick="navEdit(-1)" ${idx <= 0 ? 'disabled' : ''}>&larr; Prev</button>
+        <button onclick="navEdit(1)" ${idx < 0 || idx >= VISIBLE_PARTS.length - 1 ? 'disabled' : ''}>Next &rarr;</button>
+        ${p.isManual ? `<button class="danger" onclick="deleteManualPart(${qAttr(p.id)})">Delete</button>` : ''}
+      </div>
+      <div style="display:flex;gap:6px">
+        <button onclick="savePart(false)">Save</button>
+        <button class="primary" onclick="savePart(true)">${idx >= 0 && idx < VISIBLE_PARTS.length - 1 ? 'Save &amp; Next &rarr;' : 'Save &amp; Close'}</button>
+      </div>
+    </div>
+  `);
+  renderEditPreview();
+}
+
+// Only redraws the photo preview and thumbnail strip, so unsaved changes in the form are kept.
+function renderEditPreview() {
+  const el = document.getElementById('edit-preview');
+  const stripEl = document.getElementById('edit-photo-strip');
+  const p = STATE?.parts.find((x) => x.id === CURRENT_EDIT_ID);
+  if (!el || !p) return;
+  const photos = p.photos?.length ? p.photos : (p.imgUrl ? [{ id: p.id, imgUrl: p.imgUrl, studioUrl: p.studioUrl, studioStatus: p.studioStatus, filename: p.filename, isPrimary: true }] : []);
+  const phIdx = Math.min(Math.max(0, EDIT_PHOTO_IDX), Math.max(0, photos.length - 1));
+  EDIT_PHOTO_IDX = phIdx;
+  const ph = photos[phIdx];
+  if (stripEl) {
+    stripEl.innerHTML = photos.length > 1 ? `
+      <div class="photo-strip">
+        ${photos.map((item, i) => `
+          <button type="button" class="photo-strip-item ${i === phIdx ? 'active' : ''}" onclick="openEditPart(${qAttr(p.id)}, ${i})" title="${esc(item.filename)}">
+            ${photoImg(item)}
+          </button>
+        `).join('')}
+      </div>
+      <div class="photo-bar">
+        <span class="card-meta">Photo ${phIdx + 1}/${photos.length}: ${esc(ph?.filename || '')}</span>
+        <div style="display:flex;gap:4px">
+          ${ph && !ph.isPrimary ? `<button type="button" class="sm" onclick="setCoverPhoto(${qAttr(p.id)}, ${qAttr(ph.id)})">Set as Cover</button>` : ''}
+          ${ph && !ph.isPrimary ? `<button type="button" class="sm danger" onclick="splitPhoto(${qAttr(ph.id)})">Split Out</button>` : `<button type="button" class="sm" onclick="splitAllPhotos(${qAttr(p.id)})">Split All</button>`}
+        </div>
+      </div>` : '';
+  }
+  if (!ph?.imgUrl) {
+    el.innerHTML = `<div class="preview-img" style="display:flex;align-items:center;justify-content:center;color:var(--mut)">No photo</div>`;
+    return;
+  }
+  const view = EDIT_VIEW || VIEW;
+  const showing = view === 'studio' && ph.studioUrl ? 'studio' : 'original';
+  const status = {
+    approved: '<span class="pill ok">Cutout approved</span>',
+    unapproved: '<span class="pill mut">Cutout not approved</span>',
+    retake: '<span class="pill warn">Retake photo</span>',
+    changed: '<span class="pill warn">Photo or cutout changed: showing original</span>',
+  }[ph.studioStatus] || '';
+  el.innerHTML = `
+    <a href="${esc(ph.imgUrl)}" target="_blank" title="Open the full original photo">${photoImg(ph, showing, 'class="preview-img"', true)}</a>
+    <div class="photo-bar">
+      ${ph.studioUrl ? `<div class="seg sm">
+        <button type="button" class="${showing === 'original' ? 'active' : ''}" onclick="EDIT_VIEW='original';renderEditPreview()">Original</button>
+        <button type="button" class="${showing === 'studio' ? 'active' : ''}" onclick="EDIT_VIEW='studio';renderEditPreview()">Studio</button>
+      </div>` : `<span>${status}</span>`}
+      ${p.isInfo ? '' : `<button type="button" class="sm" onclick="openStudio(${qAttr(ph.id)}, ${qAttr(ph.filename)})">Cutout Studio</button>`}
+    </div>
+    ${ph.studioUrl ? `<div>${status}</div>` : ''}`;
+}
+
+function pickCategory(cat) {
+  const sel = document.getElementById('f-cat');
+  if (sel) sel.value = cat;
+  const custom = document.getElementById('f-cat-new');
+  if (custom) custom.value = '';
+  const ver = document.getElementById('f-verified');
+  if (ver && cat !== '_unsure') ver.checked = true;
+}
+
+function stepQty(delta) {
+  const el = document.getElementById('f-qty');
+  el.value = Math.max(0, (parseInt(el.value, 10) || 0) + delta);
+}
+
+function navEdit(delta) {
+  const idx = VISIBLE_PARTS.findIndex((x) => x.id === CURRENT_EDIT_ID);
+  const next = VISIBLE_PARTS[idx + delta];
+  if (next) openEditPart(next.id);
+}
+
+async function setCoverPhoto(primaryId, newCoverId) {
+  try {
+    const res = await api('POST', '/api/parts/set-cover', { primaryId, newCoverId });
+    STATE = res.state;
+    renderAll();
+    openEditPart(res.newPrimaryId, 0);
+    toast('Cover photo updated!');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function splitPhoto(childId) {
+  try {
+    const res = await api('POST', '/api/parts/split', { id: childId });
+    STATE = res.state;
+    renderAll();
+    openEditPart(CURRENT_EDIT_ID, 0);
+    toast('Split back into a separate part');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function splitAllPhotos(primaryId) {
+  try {
+    const res = await api('POST', '/api/parts/split', { primaryId });
+    STATE = res.state;
+    renderAll();
+    openEditPart(primaryId, 0);
+    toast('Split into separate parts');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function savePart(advance) {
+  const id = CURRENT_EDIT_ID;
+  const idx = VISIBLE_PARTS.findIndex((x) => x.id === id);
+  const nextId = (idx >= 0 && idx < VISIBLE_PARTS.length - 1) ? VISIBLE_PARTS[idx + 1].id : null;
+  const customCat = document.getElementById('f-cat-new').value.trim();
+  const category = customCat || document.getElementById('f-cat').value;
+  const customBox = document.getElementById('f-box-new').value.trim();
+  const box = customBox || document.getElementById('f-box').value;
+
+  const payload = {
+    id,
+    category,
+    box,
+    name: document.getElementById('f-name').value.trim(),
+    qty: parseInt(document.getElementById('f-qty').value, 10) || 0,
+    multiple: document.getElementById('f-multiple').checked,
+    isInfo: document.getElementById('f-info').checked,
+    notes: document.getElementById('f-notes').value.trim(),
+    verified: document.getElementById('f-verified').checked,
+  };
+
+  const checkedProjIds = new Set([...document.querySelectorAll('.part-proj-cb:checked')].map((el) => el.value));
+  const changedProjects = [];
+  for (const pr of STATE.projects) {
+    const had = (pr.parts || []).some((lp) => lp.partId === id);
+    const wants = checkedProjIds.has(pr.id);
+    if (had !== wants) {
+      const nextParts = wants
+        ? [...(pr.parts || []), { partId: id, needed: 1, note: '' }]
+        : (pr.parts || []).filter((lp) => lp.partId !== id);
+      changedProjects.push({ id: pr.id, parts: nextParts });
+    }
+  }
+
+  try {
+    let res = await api('PATCH', '/api/parts', payload);
+    for (const cp of changedProjects) {
+      res = await api('PATCH', '/api/projects', cp);
+    }
+    STATE = res.state;
+    renderAll();
+    toast('Saved!');
+    if (advance && nextId && STATE.parts.some((x) => x.id === nextId)) openEditPart(nextId);
+    else if (advance) closeModal();
+  } catch (err) {
+    toast('Error: ' + err.message);
+  }
+}
+
+function openAddPartModal() {
+  const catOptions = STATE.categories.map((c) => `<option value="${esc(c)}" ${c === 'other' ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const boxOptions = `<option value="">(No box)</option>` + STATE.boxes.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
+  showModal(`
+    <div class="modal-head"><h2>Add Manual Part (no photo)</h2><button class="sm" onclick="closeModal()">Close</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>Part name *</label><input id="m-name" placeholder="e.g. Arduino Uno R3"></div>
+        <div class="field"><label>Category</label><select id="m-cat">${catOptions}</select></div>
+        <div class="row2">
+          <div class="field"><label>Quantity</label><input id="m-qty" type="number" min="0" value="1"></div>
+          <div class="field">
+            <label>Physical Box</label>
+            <div style="display:flex;gap:5px">
+              <select id="m-box" style="flex:1">${boxOptions}</select>
+              <input id="m-box-new" placeholder="or new..." style="width:110px">
+            </div>
+          </div>
+        </div>
+        <div class="field"><label>Notes</label><textarea id="m-notes" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span></span>
+      <button class="primary" onclick="submitManualPart()">Add Part</button>
+    </div>
+  `);
+  setTimeout(() => document.getElementById('m-name')?.focus(), 20);
+}
+
+async function submitManualPart() {
+  const box = document.getElementById('m-box-new').value.trim() || document.getElementById('m-box').value;
+  try {
+    const res = await api('POST', '/api/parts', {
+      name: document.getElementById('m-name').value.trim(),
+      category: document.getElementById('m-cat').value,
+      qty: parseInt(document.getElementById('m-qty').value, 10) || 1,
+      box,
+      notes: document.getElementById('m-notes').value.trim(),
+    });
+    STATE = res.state;
+    renderAll();
+    closeModal();
+    toast('Part added!');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function deleteManualPart(id) {
+  if (!confirm('Delete this manual part entry?')) return;
+  try {
+    const res = await api('DELETE', '/api/parts', { id });
+    STATE = res.state;
+    renderAll();
+    closeModal();
+    toast('Deleted');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+function openProjectModal(projId) {
+  const pr = projId ? STATE.projects.find((x) => x.id === projId) : null;
+  const linkedMap = new Map((pr?.parts || []).map((lp) => [lp.partId, lp.needed || 1]));
+
+  const pickerRows = STATE.parts.map((p) => {
+    const checked = linkedMap.has(p.id);
+    const needed = linkedMap.get(p.id) || 1;
+    const label = `${p.name || p.filename} (${p.category})`;
+    return `
+      <div class="picker-item" data-search="${esc((label + ' ' + p.box).toLowerCase())}">
+        <input type="checkbox" class="pp-cb" value="${esc(p.id)}" ${checked ? 'checked' : ''}>
+        ${p.imgUrl ? photoImg(p) : `<div style="width:32px;height:32px;background:var(--line);border-radius:5px"></div>`}
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name || p.filename)}</div>
+          <div style="font-size:11px;color:var(--mut)">${esc(p.category)} &middot; have ${p.qty}${p.box ? ' &middot; Box: ' + esc(p.box) : ''}</div>
+        </div>
+        <label style="font-size:11px;color:var(--mut)">Need <input type="number" class="pp-qty" data-id="${esc(p.id)}" min="1" value="${needed}" style="width:54px;padding:3px 6px"></label>
+      </div>
+    `;
+  }).join('');
+
+  showModal(`
+    <div class="modal-head"><h2>${pr ? 'Edit Project' : 'New Project'}</h2><button class="sm" onclick="closeModal()">Close</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="row2">
+          <div class="field"><label>Project name *</label><input id="p-name" value="${esc(pr?.name || '')}" placeholder="e.g. Start/Stop Motor (PLS style)"></div>
+          <div class="field">
+            <label>Status</label>
+            <select id="p-status">
+              <option value="idea" ${pr?.status === 'idea' ? 'selected' : ''}>Idea</option>
+              <option value="building" ${pr?.status === 'building' ? 'selected' : ''}>In Progress</option>
+              <option value="done" ${pr?.status === 'done' ? 'selected' : ''}>Done</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Repo folder (optional)</label><input id="p-folder" list="repo-projects-list" value="${esc(pr?.folder || '')}" placeholder="e.g. projects/start-stop-motor"></div>
+        <div class="field"><label>Notes / goal</label><textarea id="p-notes" rows="2" placeholder="Scan cycle, TON timer, then OpenPLC Ladder...">${esc(pr?.notes || '')}</textarea></div>
+        <div class="field">
+          <label>Link parts from your inventory</label>
+          <input id="p-filter" placeholder="Filter parts..." oninput="filterPicker(this.value)" style="margin-bottom:4px">
+          <div class="picker-list">${pickerRows || '<div style="font-size:12px;color:var(--mut)">No parts in inventory yet.</div>'}</div>
+        </div>
+        <div class="field">
+          <label>Still needed / missing parts (comma-separated)</label>
+          <input id="p-missing" value="${esc((pr?.missingParts || []).join(', '))}" placeholder="e.g. 5V relay module, E-stop button">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span></span>
+      <button class="primary" onclick="saveProject(${projId ? qAttr(projId) : 'null'})">${pr ? 'Save Project' : 'Create Project'}</button>
+    </div>
+  `);
+  setTimeout(() => document.getElementById('p-name')?.focus(), 20);
+}
+
+function filterPicker(q) {
+  const term = q.trim().toLowerCase();
+  document.querySelectorAll('.picker-item').forEach((el) => {
+    el.style.display = !term || el.dataset.search.includes(term) ? '' : 'none';
+  });
+}
+
+async function saveProject(projId) {
+  const parts = [...document.querySelectorAll('.pp-cb:checked')].map((cb) => {
+    const qtyEl = document.querySelector(`.pp-qty[data-id="${CSS.escape(cb.value)}"]`);
+    return { partId: cb.value, needed: Math.max(1, parseInt(qtyEl?.value, 10) || 1) };
+  });
+  const missingParts = document.getElementById('p-missing').value.split(',').map((s) => s.trim()).filter(Boolean);
+  const payload = {
+    ...(projId ? { id: projId } : {}),
+    name: document.getElementById('p-name').value.trim(),
+    status: document.getElementById('p-status').value,
+    folder: document.getElementById('p-folder').value.trim(),
+    notes: document.getElementById('p-notes').value.trim(),
+    parts,
+    missingParts,
+  };
+  try {
+    const res = await api(projId ? 'PATCH' : 'POST', '/api/projects', payload);
+    STATE = res.state;
+    renderAll();
+    closeModal();
+    toast(projId ? 'Project updated!' : 'Project created!');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function deleteProject(id) {
+  if (!confirm('Delete this project? (Your parts are not deleted.)')) return;
+  try {
+    const res = await api('DELETE', '/api/projects', { id });
+    STATE = res.state;
+    renderAll();
+    toast('Project deleted');
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function syncFolders() {
+  try {
+    const res = await api('POST', '/api/sync', {});
+    STATE = res.state;
+    renderAll();
+    const s = res.summary;
+    toast(`Synced ${s.total} photos (${s.moved} moved, ${s.added} added).`);
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function syncDrive() {
+  try {
+    const res = await api('POST', '/api/drive/sync', {});
+    STATE = res.state;
+    renderAll();
+    const s = res.summary;
+    toast(`Google Drive synced (${s.moved} moved/renamed, ${s.linked} linked).`);
+  } catch (err) { toast('Error: ' + err.message); }
+}
+
+async function runSort(source) {
+  const label = source === 'gdrive' ? 'your Drive folder' : 'photos-inbox\\';
+  showModal(`
+    <div class="modal-head"><h2>Sorting photos from ${esc(label)}...</h2></div>
+    <div class="modal-body"><p>Running CLIP classifier (converting any .HEIC photos to .jpg and auto-tagging Boxes from subfolders). This takes a few seconds...</p></div>
+  `);
+  try {
+    const res = await api('POST', '/api/sort', { source });
+    STATE = res.state;
+    renderAll();
+    showModal(`
+      <div class="modal-head"><h2>Sort finished</h2><button class="sm" onclick="closeModal()">Close</button></div>
+      <div class="modal-body"><pre class="log">${esc(res.output)}</pre></div>
+      <div class="modal-foot"><span></span><button class="primary" onclick="closeModal()">Done</button></div>
+    `);
+  } catch (err) {
+    showModal(`
+      <div class="modal-head"><h2>Sort failed</h2><button class="sm" onclick="closeModal()">Close</button></div>
+      <div class="modal-body"><pre class="log">${esc(err.message)}</pre></div>
+    `);
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (CS) { studioKey(e); return; } // the editor is on top, so don't change the form underneath
+  if (e.key === 'Escape' && !document.getElementById('modal-root').classList.contains('hidden')) closeModal();
+  if (CURRENT_EDIT_ID && (e.ctrlKey || e.metaKey) && e.key === 'Enter') savePart(true);
+});
+
+// ---------- CUTOUT STUDIO ----------
+// The mask is a canvas where green = keep. Nothing here changes the photo; the server makes the cutout.
+var CS = null; // the open editor (var: the key handler above may run before this line)
+
+async function openStudio(id, filename) {
+  if (CS) return;
+  const root = document.getElementById('studio-root');
+  const session = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  const s = CS = {
+    id, filename, session, ready: false, points: [], masks: [], selectedMask: null, transform: { rotate: 0, scale: 100 },
+    before: null, hasMask: false, render: null, undo: [], mode: 'points', zoom: 1, brush: 14,
+    seq: 0,           // goes up when points change; late answers are ignored
+    editVersion: 0,   // goes up on every change
+    savedVersion: 0, saving: null, rev: null, busy: false, stroke: null, rendering: false,
+  };
+  root.classList.remove('hidden');
+  root.innerHTML = '<div class="cs-head"><h2>Opening photo...</h2><span class="cs-grow"></span><button onclick="closeStudio()">Close</button></div>';
+  try {
+    const w = await api('GET', `/api/studio/work?id=${encodeURIComponent(id)}&session=${encodeURIComponent(session)}`);
+    if (CS !== s) {
+      api('POST', '/api/studio/close', { id, session }).catch(() => {});
+      return;
+    }
+    Object.assign(s, {
+      sourceHash: w.sourceHash, width: w.width, height: w.height, fullW: w.fullW, fullH: w.fullH,
+      rev: w.baseRev, render: w.render, status: w.status, notes: w.notes,
+    });
+    if (w.draft) Object.assign(s, { points: w.draft.points, selectedMask: w.draft.selectedMask, transform: w.draft.transform, before: w.draft.before });
+    root.innerHTML = studioHtml(s);
+    // Block all editing controls until BOTH the photo and saved mask finish loading (prevents losing a saved mask).
+    setStudioControlsEnabled(false);
+    studioMsg('Loading photo and saved mask...');
+    s.canvas = document.getElementById('cs-mask');
+    s.canvas.width = s.width;
+    s.canvas.height = s.height;
+    s.ctx = s.canvas.getContext('2d', { willReadFrequently: true });
+    s.ctx.fillStyle = 'rgb(34,197,94)';
+    const photo = document.getElementById('cs-photo');
+    const photoReady = new Promise((ok, fail) => { photo.onload = ok; photo.onerror = () => fail(new Error("the photo couldn't be loaded")); });
+    photo.src = `/api/studio/work-image?id=${encodeURIComponent(id)}&hash=${s.sourceHash}`;
+    if (w.draft?.current) {
+      const ok = await drawMask(s, w.draft.current);
+      if (!ok || CS !== s) return;
+      s.hasMask = true;
+    }
+    await photoReady;
+    if (CS !== s) return;
+    s.ready = true;
+    setStudioControlsEnabled(true);
+    bindStage(s);
+    fitStudio();
+    drawPoints();
+    setStudioMode('points');
+    renderStudioSide();
+    if (w.draft?.lost) studioMsg("The saved mask is missing, so you need to choose a mask again.", true);
+    else if (s.points.length) findMasks();
+    else studioMsg('');
+  } catch (err) {
+    if (CS !== s) return;
+    s.failed = true;
+    s.ready = false;
+    root.innerHTML = `<div class="cs-head"><h2>Couldn't open Cutout Studio: ${esc(err.message)}</h2><span class="cs-grow"></span><button onclick="closeStudio()">Close</button></div>`;
+  }
+}
+
+function setStudioControlsEnabled(enabled) {
+  const root = document.getElementById('studio-root');
+  if (!root) return;
+  const body = root.querySelector('.cs-body');
+  if (body) body.classList.toggle('cs-loading', !enabled);
+  for (const el of root.querySelectorAll('button, input, textarea')) {
+    if (el.id === 'cs-close') continue;
+    el.disabled = !enabled;
+  }
+}
+
+function studioHtml(s) {
+  return `
+    <div class="cs-head">
+      <h2>Cutout Studio &middot; ${esc(s.filename)}</h2>
+      <div class="seg sm">
+        <button id="cs-mode-points" onclick="setStudioMode('points')">Click points</button>
+        <button id="cs-mode-add" onclick="setStudioMode('add')">Brush: add</button>
+        <button id="cs-mode-erase" onclick="setStudioMode('erase')">Brush: erase</button>
+      </div>
+      <label class="cs-row">Brush <input type="range" min="2" max="90" value="${s.brush}" oninput="if(CS?.ready)CS.brush=+this.value"></label>
+      <button class="sm" onclick="undoMask()" title="Ctrl+Z">Undo mask</button>
+      <button class="sm" onclick="zoomStudio(1/1.25)">&minus;</button>
+      <button class="sm" onclick="zoomStudio(1.25)">+</button>
+      <button class="sm" onclick="fitStudio()">Fit</button>
+      <span class="cs-grow"></span>
+      <span id="cs-saved" class="cs-msg"></span>
+      <button id="cs-close" onclick="closeStudio()">Save &amp; Close</button>
+    </div>
+    <div class="cs-body">
+      <div class="cs-view" id="cs-view">
+        <div class="cs-stage" id="cs-stage">
+          <img id="cs-photo" alt="" draggable="false">
+          <canvas id="cs-mask"></canvas>
+          <svg id="cs-points" viewBox="0 0 ${s.width} ${s.height}"></svg>
+        </div>
+      </div>
+      <div class="cs-side">
+        <div id="cs-msg" class="cs-msg"></div>
+        <h3>1. Click the part</h3>
+        <div class="cs-msg">Left-click = part. Right-click (or Shift+click) = not part. Use a few of each.</div>
+        <div class="cs-row">
+          <button class="sm" onclick="undoPoint()">Undo point</button>
+          <button class="sm" onclick="clearPoints()">Clear points</button>
+        </div>
+        <h3>2. Choose a mask</h3>
+        <div id="cs-masks" class="cs-masks"></div>
+        <h3>3. Clean it up with the brush</h3>
+        <div class="cs-msg">Green is kept. Erase skin, background and what shows through holes. Don't paint in parts you can't see.</div>
+        <div class="cs-row">
+          <button class="sm" id="cs-specks" onclick="removeSpecks()">Remove loose specks</button>
+          <span class="cs-msg">Can remove small loose parts too. Check it, and use Undo mask if needed.</span>
+        </div>
+        <div class="cs-row">
+          <label>Turn <input type="number" id="cs-rotate" step="1" value="${s.transform.rotate}" onchange="setTransform()">&deg;</label>
+          <label>Size <input type="number" id="cs-scale" step="5" min="40" max="130" value="${s.transform.scale}" onchange="setTransform()">%</label>
+        </div>
+        <h3>4. Make the cutout and check it</h3>
+        <button class="primary" id="cs-render" onclick="renderCutout()">Make cutout</button>
+        <div id="cs-result"></div>
+        <h3>Not good enough?</h3>
+        <textarea id="cs-notes" rows="2" placeholder="Notes (optional)">${esc(s.notes)}</textarea>
+        <div class="cs-row">
+          <button class="sm" onclick="setStudioStatus('unapproved')">Keep original</button>
+          <button class="sm" onclick="setStudioStatus('retake')">Retake photo</button>
+        </div>
+      </div>
+    </div>
+    <div id="cs-compare" class="cs-compare hidden"></div>`;
+}
+
+function studioMsg(text, bad = false) {
+  const el = document.getElementById('cs-msg');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle('bad', bad);
+}
+
+// ---------- mask ----------
+function loadPng(base64) {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = () => fail(new Error("a mask couldn't be loaded"));
+    img.src = 'data:image/png;base64,' + base64;
+  });
+}
+async function drawMask(s, base64) {
+  const img = await loadPng(base64);
+  if (CS !== s) return false;
+  s.ctx.globalCompositeOperation = 'copy';
+  s.ctx.drawImage(img, 0, 0, s.width, s.height);
+  s.ctx.globalCompositeOperation = 'source-over';
+  return true;
+}
+const maskPng = (s) => s.canvas.toDataURL('image/png').split(',')[1];
+
+function pushUndo() {
+  CS.undo.push({ pixels: CS.ctx.getImageData(0, 0, CS.width, CS.height), hasMask: CS.hasMask, before: CS.before, selectedMask: CS.selectedMask });
+  if (CS.undo.length > 10) CS.undo.shift();
+}
+function undoMask() {
+  if (!CS?.ready || CS.failed || !CS.ctx || CS.busy || CS.stroke || CS.rendering || !CS.undo.length) return;
+  const u = CS.undo.pop();
+  CS.ctx.putImageData(u.pixels, 0, 0);
+  Object.assign(CS, { hasMask: u.hasMask, before: u.before, selectedMask: u.selectedMask });
+  studioChanged();
+}
+
+/** Call after every change: the old cutout no longer matches, and the draft is saved. */
+function studioChanged() {
+  if (!CS?.ready || CS.failed) return;
+  CS.editVersion++;
+  CS.render = null;
+  closeCompare();
+  renderStudioSide();
+  saveDraft();
+}
+
+// Saves one at a time, newest last. Returns false if the newest change couldn't be saved.
+function saveDraft() {
+  const s = CS;
+  if (!s?.ready || s.failed) return Promise.resolve(false);
+  if (s.saving) return s.saving;
+  s.saving = (async () => {
+    try {
+      while (s.savedVersion !== s.editVersion) {
+        if (s.stroke) { await new Promise((r) => setTimeout(r, 100)); continue; }
+        const version = s.editVersion;
+        showSaved('Saving...');
+        const res = await api('POST', '/api/studio/draft', {
+          id: s.id, sourceHash: s.sourceHash, baseRev: s.rev, points: s.points, selectedMask: s.selectedMask,
+          transform: s.transform, current: s.hasMask ? maskPng(s) : null, before: s.before,
+        });
+        s.rev = res.rev;
+        s.savedVersion = version;
+      }
+      showSaved('Saved');
+      return true;
+    } catch (err) {
+      showSaved('NOT SAVED');
+      if (CS === s) studioMsg(`Not saved: ${err.message}`, true);
+      return false;
+    } finally { s.saving = null; }
+  })();
+  return s.saving;
+  function showSaved(text) {
+    const el = document.getElementById('cs-saved');
+    if (CS !== s || !el) return;
+    el.textContent = text;
+    el.classList.toggle('bad', text === 'NOT SAVED');
+  }
+}
+
+// ---------- points and brush ----------
+function bindStage(s) {
+  const stage = document.getElementById('cs-stage');
+  const pos = (e) => {
+    const r = stage.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * s.width, y: ((e.clientY - r.top) / r.height) * s.height };
+  };
+  const line = (a, b) => {
+    s.ctx.globalCompositeOperation = s.stroke.mode === 'add' ? 'source-over' : 'destination-out';
+    s.ctx.strokeStyle = 'rgb(34,197,94)';
+    s.ctx.lineCap = 'round';
+    s.ctx.lineWidth = s.brush;
+    s.ctx.beginPath();
+    s.ctx.moveTo(a.x, a.y);
+    s.ctx.lineTo(b.x + 0.01, b.y);
+    s.ctx.stroke();
+    s.ctx.globalCompositeOperation = 'source-over';
+  };
+  stage.addEventListener('contextmenu', (e) => e.preventDefault());
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.button !== 2) return;
+    if (!s.ready || s.failed) return studioMsg('Still loading the photo and saved mask. Wait a moment.');
+    if (s.rendering) return studioMsg('Wait until the cutout finishes rendering.');
+    if (s.busy) return studioMsg('Still loading that mask. Try your stroke again in a moment.');
+    if (s.stroke) return;
+    e.preventDefault();
+    const p = pos(e);
+    if (s.mode === 'points') {
+      const x = Math.min(s.width - 1, Math.max(0, Math.round(p.x)));
+      const y = Math.min(s.height - 1, Math.max(0, Math.round(p.y)));
+      s.points = [...s.points, { x, y, label: e.button === 2 || e.shiftKey ? 0 : 1 }];
+      pointsChanged();
+      return;
+    }
+    if (e.button !== 0) return;
+    if (s.mode === 'erase' && !s.hasMask) return studioMsg('Choose a mask first.');
+    pushUndo();
+    s.stroke = { mode: s.mode, last: p, pointer: e.pointerId };
+    try { stage.setPointerCapture(e.pointerId); } catch { /* synthetic or ended pointer */ }
+    line(p, p);
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!s.stroke || e.pointerId !== s.stroke.pointer) return;
+    const p = pos(e);
+    line(s.stroke.last, p);
+    s.stroke.last = p;
+  });
+  const end = (e) => {
+    if (!s.stroke || e.pointerId !== s.stroke.pointer) return;
+    s.stroke = null;
+    s.hasMask = true;
+    if (CS === s) studioChanged();
+  };
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+  stage.addEventListener('lostpointercapture', end);
+}
+function drawPoints() {
+  const r = 7 / CS.zoom;
+  document.getElementById('cs-points').innerHTML = CS.points.map((p) =>
+    `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${p.label ? '#22c55e' : '#ef4444'}" stroke="#fff" stroke-width="${r / 3}"/>`).join('');
+}
+function pointsChanged() {
+  drawPoints();
+  studioChanged();
+  findMasks();
+}
+function undoPoint() {
+  if (!CS?.ready || CS.failed || CS.busy || CS.rendering || !CS.points.length) return;
+  CS.points = CS.points.slice(0, -1);
+  pointsChanged();
+}
+function clearPoints() {
+  if (!CS?.ready || CS.failed || CS.busy || CS.rendering || !CS.points.length) return;
+  CS.points = [];
+  pointsChanged();
+}
+
+async function findMasks() {
+  const s = CS;
+  const seq = ++s.seq; // a later click, Undo, Clear or another photo makes this answer too old
+  s.masks = [];
+  renderStudioMasks();
+  if (!s.points.some((p) => p.label)) return studioMsg(s.points.length ? 'Now click on the part.' : '');
+  studioMsg('Finding the part... (the first time takes a few seconds)');
+  if (s.finding) return; // only ask for the newest points, when the current answer is done
+  s.finding = true;
+  try {
+    const res = await api('POST', '/api/studio/segment', { id: s.id, sourceHash: s.sourceHash, points: s.points });
+    if (CS !== s || seq !== s.seq) return;
+    s.masks = res.masks;
+    studioMsg('Choose the best mask. A high score does not mean it is right.');
+    renderStudioMasks();
+  } catch (err) {
+    if (CS === s && seq === s.seq) studioMsg(err.message, true);
+  } finally {
+    s.finding = false;
+    if (CS === s && seq !== s.seq) findMasks();
+  }
+}
+function renderStudioMasks() {
+  document.getElementById('cs-masks').innerHTML = CS.masks.map((m, i) => `
+    <button class="${CS.selectedMask === m.index ? 'active' : ''}" onclick="chooseMask(${i})">
+      <img src="data:image/png;base64,${m.png}" alt="Mask ${i + 1}">Score ${Math.round(m.score * 100)}%
+    </button>`).join('');
+}
+async function chooseMask(i) {
+  const s = CS, m = s?.masks[i];
+  if (!s?.ready || s.failed || !m || s.busy || s.stroke || s.rendering) return;
+  s.busy = true;
+  studioMsg('Loading mask...');
+  try {
+    pushUndo();
+    if (!(await drawMask(s, m.png))) return;
+    Object.assign(s, { hasMask: true, before: m.png, selectedMask: m.index }); // "before" = this mask before any cleanup
+    renderStudioMasks();
+    studioChanged();
+    studioMsg('Now clean up the edges with the brush, then make the cutout.');
+  } catch (err) {
+    s.undo.pop();
+    studioMsg(err.message, true);
+  } finally { s.busy = false; }
+}
+async function removeSpecks() {
+  const s = CS;
+  if (!s?.ready || s.failed || s.busy || s.stroke || s.rendering) return;
+  if (!s.hasMask) return studioMsg('Choose a mask first.');
+  s.busy = true;
+  studioMsg('Removing loose pieces...');
+  try {
+    const res = await api('POST', '/api/studio/clean-specks', { id: s.id, sourceHash: s.sourceHash, mask: maskPng(s), maxPx: 400 });
+    if (CS !== s) return;
+    if (res.removed) {
+      pushUndo();
+      if (!(await drawMask(s, res.png))) return;
+      studioChanged();
+    }
+    studioMsg(res.removed ? `Removed ${res.removed} loose piece(s). Check that no real parts are gone.` : 'No small loose pieces found.');
+  } catch (err) {
+    if (CS === s) studioMsg(err.message, true);
+  } finally { s.busy = false; }
+}
+
+// ---------- view ----------
+function setStudioMode(mode) {
+  if (!CS?.ready || CS.failed) return;
+  CS.mode = mode;
+  for (const m of ['points', 'add', 'erase']) document.getElementById(`cs-mode-${m}`).classList.toggle('active', m === mode);
+}
+function applyZoom(z) {
+  const view = document.getElementById('cs-view'), stage = document.getElementById('cs-stage');
+  if (!CS || !view || !stage) return;
+  const cx = (view.scrollLeft + view.clientWidth / 2) / CS.zoom, cy = (view.scrollTop + view.clientHeight / 2) / CS.zoom;
+  CS.zoom = Math.min(6, Math.max(0.05, z));
+  stage.style.width = `${CS.width * CS.zoom}px`;
+  stage.style.height = `${CS.height * CS.zoom}px`;
+  view.scrollLeft = cx * CS.zoom - view.clientWidth / 2;
+  view.scrollTop = cy * CS.zoom - view.clientHeight / 2;
+  drawPoints();
+}
+function zoomStudio(f) { if (CS?.ready && !CS.failed) applyZoom(CS.zoom * f); }
+function fitStudio() {
+  if (!CS?.ready || CS.failed) return;
+  const view = document.getElementById('cs-view');
+  applyZoom(Math.min(view.clientWidth / CS.width, view.clientHeight / CS.height));
+}
+function readTransformInputs({ writeBack = false } = {}) {
+  const rotEl = document.getElementById('cs-rotate');
+  const sclEl = document.getElementById('cs-scale');
+  if (!rotEl || !sclEl) return null;
+  const clamp = (el, min, max, def) => {
+    const v = el.value === '' ? NaN : Number(el.value);
+    const out = Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : def;
+    if (writeBack) el.value = out;
+    return out;
+  };
+  return { rotate: clamp(rotEl, -360, 360, 0), scale: clamp(sclEl, 40, 130, 100) };
+}
+function hasPendingTransform(s) {
+  if (!s?.ready || s.failed) return false;
+  const next = readTransformInputs();
+  return Boolean(next && (next.rotate !== s.transform.rotate || next.scale !== s.transform.scale));
+}
+function setTransform() {
+  if (!CS?.ready || CS.failed || CS.rendering) return;
+  const next = readTransformInputs({ writeBack: true });
+  if (!next) return;
+  if (next.rotate === CS.transform.rotate && next.scale === CS.transform.scale) return;
+  CS.transform = next;
+  studioChanged();
+}
+
+// ---------- result ----------
+function renderStudioSide() {
+  const s = CS, r = s.render, el = document.getElementById('cs-result');
+  const renderBtn = document.getElementById('cs-render');
+  if (renderBtn) renderBtn.disabled = !s.ready || s.rendering || !s.hasMask;
+  if (!el) return;
+  if (!r) {
+    el.innerHTML = `<div class="cs-msg">No finished cutout for this mask. ${s.status === 'approved' ? 'Studio view still shows the one you approved earlier.' : 'The app shows the original.'}</div>`;
+    return;
+  }
+  const approved = s.status === 'approved';
+  el.innerHTML = `
+    <img class="cs-result" src="/api/studio/preview?id=${encodeURIComponent(s.id)}&render=${r.renderId}" alt="Cutout">
+    <p class="cs-msg ${r.pixelCheck.ok ? '' : 'bad'}">Pixel check: ${r.pixelCheck.ok ? 'the kept pixels match the photo' : 'FAILED'}. <b>${esc(r.pixelCheck.note)}</b></p>
+    <div class="cs-row">
+      <button onclick="openCompare()">Check at 100%</button>
+      <button class="primary" onclick="approveCutout()" ${approved || !s.checked || s.checked !== r.renderId || !r.pixelCheck.ok ? 'disabled' : ''}>${approved ? 'Approved' : 'Approve'}</button>
+    </div>
+    ${approved || s.checked === r.renderId ? '' : '<div class="cs-msg">Open the 100% check before you approve it.</div>'}`;
+}
+async function renderCutout() {
+  const s = CS;
+  if (!s?.ready || s.failed || s.rendering || s.stroke || s.busy || !s.hasMask) return;
+  if (hasPendingTransform(s)) setTransform();
+  s.rendering = true;
+  renderStudioSide();
+  try {
+    if (!(await saveDraft())) return;
+    if (CS !== s || !s.hasMask || s.savedVersion !== s.editVersion) return;
+    const version = s.editVersion;
+    studioMsg('Making the cutout... (this can take a little while)');
+    const res = await api('POST', '/api/studio/render', { id: s.id, rev: s.rev, session: s.session });
+    STATE = res.state;
+    s.status = 'unapproved';
+    if (CS !== s) return;
+    if (version !== s.editVersion) return studioMsg('You changed the mask while it was rendering. Make the cutout again.', true);
+    s.render = res.render;
+    s.checked = null;
+    studioMsg('Cutout made. Check it at 100% before approving.');
+  } catch (err) {
+    if (CS === s) studioMsg(err.message, true);
+  } finally {
+    s.rendering = false;
+    if (CS === s) renderStudioSide();
+    renderAll();
+    renderEditPreview();
+  }
+}
+
+function openCompare() {
+  const s = CS, r = s.render;
+  if (!r) return;
+  const q = `id=${encodeURIComponent(s.id)}&render=${r.renderId}`;
+  const panes = [
+    ['Full original', `/api/studio/photo?id=${encodeURIComponent(s.id)}&hash=${s.sourceHash}`],
+    ['Before cleanup', s.before ? `/api/studio/check?${q}&name=before` : null],
+    ['Green = kept, red = removed', `/api/studio/check?${q}&name=overlay`],
+    ['After cleanup', `/api/studio/check?${q}&name=after`],
+  ];
+  const el = document.getElementById('cs-compare');
+  el.innerHTML = `
+    <div class="cs-head">
+      <h2>100% check of the full photo</h2>
+      <span class="cs-msg">All views scroll together. Look for missing leads, pins or edges, and for skin or background, also in holes.</span>
+      <span class="cs-grow"></span><span id="cs-check-msg" class="cs-msg">Loading...</span><button onclick="closeCompare()">Close check</button>
+    </div>
+    <div class="cs-panes">${panes.map(([title, url]) => `<div class="cs-pane"><b>${title}</b><div>${url ? `<img width="${s.fullW}" height="${s.fullH}" data-src="${esc(url)}" alt="">` : '<p class="cs-msg" style="padding:8px">No automatic mask was used.</p>'}</div></div>`).join('')}</div>`;
+  el.classList.remove('hidden');
+  const boxes = [...el.querySelectorAll('.cs-pane div')];
+  for (const b of boxes) {
+    b.addEventListener('scroll', () => {
+      for (const o of boxes) if (o !== b && (o.scrollLeft !== b.scrollLeft || o.scrollTop !== b.scrollTop)) { o.scrollLeft = b.scrollLeft; o.scrollTop = b.scrollTop; }
+    });
+  }
+  const imgs = [...el.querySelectorAll('img')];
+  Promise.all(imgs.map((img) => new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = img.dataset.src; }))).then(() => {
+    if (CS !== s || s.render !== r) return;
+    s.checked = r.renderId;
+    const msg = document.getElementById('cs-check-msg');
+    if (msg) msg.textContent = 'All views loaded';
+    renderStudioSide();
+  }, () => {
+    const msg = document.getElementById('cs-check-msg');
+    if (CS === s && s.render === r && msg) { msg.textContent = 'Not all views loaded. Make the cutout again.'; msg.classList.add('bad'); }
+  });
+  const b = boxes[0];
+  b.scrollLeft = r.box.left + r.box.width / 2 - b.clientWidth / 2;
+  b.scrollTop = r.box.top + r.box.height / 2 - b.clientHeight / 2;
+}
+function closeCompare() {
+  const el = document.getElementById('cs-compare');
+  if (el) { el.classList.add('hidden'); el.innerHTML = ''; }
+}
+
+async function approveCutout() {
+  const s = CS, r = s?.render;
+  if (!s?.ready || s.failed || s.rendering || !r || s.checked !== r.renderId) return;
+  try {
+    const res = await api('POST', '/api/studio/approve', { id: s.id, renderId: r.renderId, sourceHash: s.sourceHash });
+    afterStudioStatus(s, 'approved', res.state, 'Approved. It shows when the app is set to Studio.');
+  } catch (err) { if (CS === s) studioMsg(err.message, true); }
+}
+async function setStudioStatus(status) {
+  const s = CS;
+  if (!s?.ready || s.failed) return;
+  if (s.rendering) return studioMsg('Wait until the cutout is finished.');
+  try {
+    const res = await api('POST', '/api/studio/status', { id: s.id, sourceHash: s.sourceHash, status, notes: document.getElementById('cs-notes').value });
+    afterStudioStatus(s, status, res.state, status === 'retake' ? 'Marked for a new photo. The original is shown.' : 'The original is shown.');
+  } catch (err) { if (CS === s) studioMsg(err.message, true); }
+}
+function afterStudioStatus(s, status, state, msg) {
+  STATE = state;
+  s.status = status;
+  if (CS === s) { studioMsg(msg); renderStudioSide(); }
+  renderAll();
+  renderEditPreview();
+}
+
+async function closeStudio() {
+  const s = CS;
+  if (!s) return;
+  if (s.rendering) return studioMsg('Wait until the cutout is finished.');
+  if (s.stroke || s.busy) return;
+  if (s.ready && s.ctx && !s.failed) {
+    if (hasPendingTransform(s)) setTransform();
+    if (s.savedVersion !== s.editVersion || s.saving) {
+      const saved = await saveDraft();
+      if (CS !== s) return;
+      if (!saved && !confirm("Your latest changes couldn't be saved. Close anyway and lose them?")) return;
+    }
+  }
+  CS = null;
+  const root = document.getElementById('studio-root');
+  root.classList.add('hidden');
+  root.innerHTML = '';
+  api('POST', '/api/studio/close', { id: s.id, session: s.session }).catch(() => {});
+}
+function studioKey(e) {
+  if (e.key === 'Escape') {
+    const open = document.getElementById('cs-compare');
+    if (open && !open.classList.contains('hidden')) closeCompare();
+    else closeStudio();
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) {
+    e.preventDefault();
+    undoMask();
+  }
+}
+window.addEventListener('beforeunload', (e) => {
+  if (CS && CS.ready && (CS.stroke || CS.savedVersion !== CS.editVersion || hasPendingTransform(CS))) e.preventDefault();
+});
+window.addEventListener('pagehide', () => {
+  if (CS) {
+    try { navigator.sendBeacon('/api/studio/close', new Blob([JSON.stringify({ id: CS.id, session: CS.session })], { type: 'application/json' })); } catch {}
+  }
+});
+
+loadState();
+</script>
+</body>
+</html>
