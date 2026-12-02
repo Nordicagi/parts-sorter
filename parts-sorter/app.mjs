@@ -1306,7 +1306,7 @@ writeCsvFiles(readJson(resultsJson, {}), readJson(inventoryJson, {}), readJson(p
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     const url = `http://127.0.0.1:${PORT}`;
-    console.log(`Mechatronics Parts & Projects is already running at ${url}`);
+    console.log(`Parts Sorter is already running at ${url}`);
     if (!NO_OPEN && process.platform === 'win32') {
       spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
     }
@@ -1318,7 +1318,7 @@ server.on('error', (err) => {
 server.listen(PORT, '127.0.0.1', () => {
   studio.clearChecks();
   const url = `http://127.0.0.1:${PORT}`;
-  console.log(`Mechatronics Parts & Projects running at ${url}`);
+  console.log(`Parts Sorter running at ${url}`);
   console.log(`Data folder: ${outDir}`);
   console.log('Press Ctrl+C to stop.');
   if (!NO_OPEN && process.platform === 'win32') {
